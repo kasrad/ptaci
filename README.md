@@ -21,3 +21,9 @@ Sort national results by number of counts recording each species. Exclude uniden
 Serve this directory over HTTPS or localhost. GitHub Pages serves the root of main. Browser data stays on this origin. The app reads ptaci:v1 on first use, then writes ptaci:v2 under a Web Lock where supported. The active round is stored per tab in sessionStorage. Closing a tab may discard that round. Clearing browser data removes saved progress.
 
 Wikimedia Commons photos retain their licences. See birds.js and Sources & credits for links, authors and terms. Files numbered by species ID are the study photos, q files the alternative photos, and t files smaller WebP copies of the study photos. Sketch sheets contain AI-assisted illustrations, which simplify some markings. Field identification can require voice or additional views. Local DM Sans and Fraunces include their SIL Open Font License texts.
+
+## Mixed questions and personal practice
+
+Visual lessons and practice rounds of at least four birds revisit one species in the opposite direction. Select the name for a picture or find the picture matching a name. Alternatives include birds studied earlier. Tests preserve the chosen number of unique target species. Written clues keep the name-choice format.
+
+First attempt and After corrections track individual questions, even when a bird occurs twice. Test history retains both scores. In Practice, the personal section ranks up to five birds by miss rate, shows the five most frequent pairs confused in either direction and compares sketch and photo accuracy for birds tried in both. Tap a pair to practise it. The comparison uses the latest 12 unassisted visual responses per species, excluding correction rounds. Available first attempts from earlier test history seed the list. Older aggregate-only data is marked with an asterisk until new observations are available.

@@ -46,6 +46,7 @@ function refresh(){
 }
 function save(){try{if(persist)localStorage.setItem(key,JSON.stringify(db))}catch{persist=false}}
 refresh()
+initialiseSamples()
 let ready=false, busy=false, unlock=0, run=null, queryMode='all',clue=false,recall=false,opened=false
 let tab=0,page='home',lesson=0,detail=0,query='',scope=-1,num=10,deck=[],index=0,results=[],picked=null,options=[],atlasY=0;
 const t=(a,b)=>db.lang?b:a, nameOf=i=>birds[i].n[db.lang], title=i=>lessons[i][db.lang];
@@ -122,7 +123,7 @@ function profile(){
  return heading('atlas','Atlas')+card(detail,primary('open:'+detail,t('Přejít na lekci','Open lesson')));
 }
 function study(){
- return heading('nav:0',label(lesson)+' · '+(index+1)+'/'+deck.length)+card(deck[index],'<div class="flex">'+(index?btn('prev',icon('back'),'secondary','aria-label="'+t('Zpět','Previous')+'"'):'')+primary('next',index===deck.length-1?t('Začít kvíz','Start quiz'):t('Další pták','Next bird'))+'</div>');
+ return heading('nav:0',label(lesson)+' · '+(index+1)+'/'+deck.length)+card(deck[index],'<div class="flex">'+(index?btn('prev',icon('back'),'secondary','aria-label="'+t('Zpět','Previous')+'"'):'')+primary('next',index===deck.length-1?t('Začít kvíz','Start quiz')+' · '+(deck.length+1):t('Další pták','Next bird'))+'</div>');
 }
 function due(){return ids.filter(i=>db.stats[i]&&stats(i).due<=Date.now())}
 const winterLabel=()=>t('Zimní padesátka','Winter top 50')
@@ -134,28 +135,91 @@ const pool=()=>scope===-1?ids:scope===-2?winter:scope===-3?ids.slice(0,50):group
 const modeName=m=>[t('Kresby','Sketches'),t('Fotky','Photos'),t('Popisy','Clues')][m]
 const count=rows=>rows.filter(r=>r.ok).length+' / '+rows.filter(r=>!r.skip).length
 const date=x=>new Date(x).toLocaleString(t('cs-CZ','en-GB'),{dateStyle:'short',timeStyle:'short'})
+// Keep a rolling sample per species. Repeating a correction is not a new assessment.
+function recordObservation(row){
+ if(row.skip||row.mode===2||row.assisted)return
+ const sample=db.samples[row.i]??=[]
+ sample.push([row.mode,row.n])
+ if(sample.length>12)sample.shift()
+}
+function initialiseSamples(){
+ if(db.samples)return
+ db.samples={}
+ for(const test of [...db.records].reverse())test.rows.forEach(recordObservation)
+}
+function insightData(){
+ const pairs=new Map(),weak=[],gaps=[]
+ for(const i of ids){
+  const sample=db.samples[i]||[],s=stats(i)
+  const total=sample.length||s.wins+s.misses
+  const misses=sample.length?sample.filter(([,n])=>n!==i).length:s.misses
+  if(misses)weak.push({i,misses,total,legacy:!sample.length})
+  const rates=[0,1].map(m=>{
+   const a=sample.filter(([mode])=>mode===m)
+   return [a.filter(([,n])=>n===i).length,a.length]
+  })
+  const [[a,b],[c,d]]=rates
+  if(a*d>c*b)gaps.push({i,rates})
+  for(const [,n] of sample){
+   if(n<0||n===i)continue
+   const key=[Math.min(i,n),Math.max(i,n)].join('/')
+   const pair=pairs.get(key)||{i,n,count:0}
+   pair.count++;pairs.set(key,pair)
+  }
+ }
+ weak.sort((a,b)=>b.misses/b.total-a.misses/a.total||b.misses-a.misses)
+ return {weak:weak.slice(0,5),gaps,pairs:[...pairs.values()].sort((a,b)=>b.count-a.count).slice(0,5)}
+}
+function insights(){
+ const {weak,gaps,pairs}=insightData()
+ const title=t('Co mi dělá potíže','What I struggle with')
+ const note=t('Posledních 12 odpovědí na druh podle obrázku, bez oprav a nápovědy. Hvězdička označuje starší souhrn.','Last 12 visual answers per bird, excluding retries and hints. An asterisk marks older lifetime totals.')
+ const start=(id,label)=>btn('focus:'+id,label+icon('arrow'),'secondary')
+ return `<section class="panel insights"><h2>${title}</h2>
+ ${!weak.length?'<p>'+t('Po první chybě v poznávání obrázků tu najdeš druhy k procvičení.','Your first visual mistake will start a personalised practice list here.')+'</p>':
+ `<p>${note}</p><h3>${t('Nejčastější chyby','Weakest birds')}</h3>
+ ${weak.map(({i,misses,total,legacy})=>btn('profile:'+i,art(i,0)+'<span>'+nameOf(i)+'</span><b>'+t('Chyby','Missed')+' '+misses+'/'+total+(legacy?'*':'')+'</b>','stat')).join('')}
+ ${start('weak',t('Procvičit slabá místa','Practise weak birds'))}`}
+ ${pairs.length?`<h3>${t('Co si pletu','Birds I mix up')}</h3>
+ ${pairs.map(({i,n,count})=>btn('pair:'+i+'-'+n,`<span>${nameOf(i)} ↔ ${nameOf(n)}</span><b>${count}×</b>${icon('arrow')}`,'stat')).join('')}
+ <p>${t('Vyber dvojici k procvičení.','Select a pair to practise telling them apart.')}</p>`:''}
+ ${gaps.length?`<h3>${t('Fotky mi jdou hůř','Harder in photos')}</h3>
+ ${gaps.map(({i,rates})=>`<div class="stat"><span>${nameOf(i)}<br>${rates.map((a,m)=>modeName(m)+' '+a.join('/')).join(' · ')}</span></div>`).join('')}
+ ${start('gaps',t('Procvičit fotky','Practise photos'))}`:''}</section>`
+}
+function targeted(kind,values){
+ const data=insightData()
+ const list=kind==='pair'?values:kind==='weak'?data.weak.map(x=>x.i):data.gaps.map(x=>x.i)
+ if(!list.length||!replacePending())return
+ tab=1;clue=false
+ if(kind==='gaps'){db.photo=1;save()}
+ begin(shuffle(list),false,kind==='pair'?values:null)
+ if(kind==='gaps'){run.reverse.fill(false);run.backwards=false}
+}
+
 function setup(){
  const test=tab===2,available=studied(),n=Math.min(10,available.length)
  const next=Math.min(...available.map(i=>stats(i).due).filter(x=>x>Date.now()))
  const history=db.records.filter(r=>r.tab===2)
- const last=history.length?count(history[0].rows):db.tests.at(-1)
+ const last=history.length?scores(history[0]):db.tests.at(-1)
  return `<div class="panel setup"><div class="setupArt">${art(test?38:9)}</div><div>
  <h1>${test?t('Otestuj se','Test yourself'):t('Procvičování','Practice')}</h1>
- <p>${test?t('Výsledky uvidíš až na konci.','Feedback comes at the end.'):t('Nejdřív chyby a naplánované opakování, pak další probrané druhy.','Mistakes and due reviews first, then other birds you’ve studied.')}</p>
+ <p>${test?t('Určuj druh nebo vyber obrázek podle názvu. Výsledky uvidíš na konci.','Identify birds or match names to images. See results at the end.'):t('Nejdřív chyby a opakování. Některé druhy se mohou objevit znovu.','Misses and due birds first. Some birds may appear twice.')}</p>
  ${toggle()}
  <div class="choices"><label><input id="clue" type="checkbox" ${clue?'checked':''}>${t('Určovat podle popisu','Identify by written clues')}</label>
  <label><input id="recall" type="checkbox" ${recall?'checked':''}>${t('Nejdřív skrýt možnosti','Hide choices until requested')}</label></div>
  ${test?`<label>${t('Výběr druhů','Birds')}<select id="scope">${[-1,-2,-3,...lessons.keys()].map(k=>`<option value="${k}" ${scope===k?'selected':''}>${scopeName(k)}</option>`).join('')}</select></label>
  ${scope<0?`<div class="length">${[...new Set([5,10,20,50,pool().length])].map(k=>btn('num:'+k,k,'','aria-pressed="'+(k===num)+'"')).join('')}</div>`:''}
  ${primary('start',t('Spustit test','Start test')+' · '+(scope<0?num:pool().length))}
- ${last?`<p>${t('Poslední test','Last test')} · ${last}</p>`:''}`:
+ ${last?`<div class="last">${t('Poslední test','Last test')}${history.length?'':' · '}${last}</div>`:''}`:
  `<p>${t('K opakování','Due for review')} · ${due().length} / ${available.length}
  ${isFinite(next)?'<br>'+t('Další opakování','Next review')+' · '+date(next):''}</p>
  ${n?primary('start',t('Procvičit probrané','Practise studied birds')+' · '+n):primary('study:0',t('Začít první lekci','Start first lesson'))}
  <br>${btn('explore',t('Náhodných 10 ze všech 68','Explore 10 of all 68'),'secondary')}`}
  </div></div>
+ ${!test?insights():''}
  ${test&&(history.length||db.tests.length)?`<section class="panel history"><h2>${t('Historie testů','Test history')}</h2>
- ${history.map(r=>btn('history:'+r.id,`<span>${scopeName(r.scope)} · ${date(r.at)}<br>${breakdown(r.rows)}</span><b>${count(r.rows)}</b>`)).join('')}
+ ${history.map(r=>btn('history:'+r.id,`<span>${scopeName(r.scope)} · ${date(r.at)}<br>${breakdown(r.rows)}</span><span class="scores">${scores(r)}</span>`)).join('')}
  ${db.tests.length?`<p>${t('Starší výsledky','Legacy scores')} · ${db.tests.slice().reverse().join(' · ')}</p>`:''}</section>`:''}`
 }
 const similar=[[0,1,49,51,63,52],[4,5,67],[6,55],[7,8,57,50],[3,45,53],[10,59,66],[11,56,60,65],[16,18,17,58,64],[20,21,22],[25,26,27],[28,29,54],[32,33],[35,36,62],[6,9,44],[46,47,48,61],[23,43,2]]
@@ -189,38 +253,68 @@ function learn(k,first){
  results=[];run=null;clue=false;recall=false;seen()
 }
 function seen(){if(!db.seen.includes(deck[index]))db.seen.push(deck[index]);save()}
-function begin(a,retry=false){
- deck=a;index=0;results=[];page='quiz'
- if(!retry)run={id:Date.now()+'-'+Math.random().toString(36).slice(2),tab,lesson,scope,at:Date.now(),rows:[],fixed:[],retry:false}
- else run.retry=true
+function begin(a,retry=false,pair=null){
+ deck=[...a];index=0;results=[];page='quiz'
+ if(!retry){
+  // Revisit one bird in a different direction, separated by at least one other question.
+  if(tab===0||(tab===1&&deck.length>=4&&!clue&&!pair)){
+   const from=Math.floor(Math.random()*(deck.length-1))
+   const to=from+2+Math.floor(Math.random()*(deck.length-from-1))
+   deck.splice(to,0,deck[from])
+  }
+  const reverse=deck.map(()=>false)
+  if(!clue){
+   for(let j=0;j<deck.length;j+=4){
+    if(j+2<=deck.length)reverse[j+Math.floor(Math.random()*Math.min(4,deck.length-j))]=true
+   }
+   deck.forEach((i,j)=>{if(deck.indexOf(i)!==j)reverse[j]=!reverse[deck.indexOf(i)]})
+   if(deck.length>1&&!reverse.some(Boolean))reverse[1]=true
+  }
+  run={id:Date.now()+'-'+Math.random().toString(36).slice(2),tab,lesson,scope,at:Date.now(),rows:[],fixed:[],retry:false,reverse,pair}
+ }else{
+  run.retry=true
+  run.retryRows=remaining()
+  deck=run.retryRows.map(r=>r.i)
+ }
  question()
 }
 function question(){
  picked=null;opened=!recall
  const i=deck[index],near=similar.filter(g=>g.includes(i)).flat()
- const source=tab===0?studied():tab===2&&scope!==-1?pool():ids
- const first=shuffle(near.filter(n=>source.includes(n)||tab===0&&studied().includes(n)))
- const choices=[...new Set([...first,...shuffle(source),...shuffle(ids)])].filter(n=>n!==i)
- options=shuffle([i,...choices.slice(0,3)])
+ const learned=studied().filter(n=>n!==i)
+ const source=tab===0?group(lesson):tab===2?pool():learned
+ const candidates=[...new Set([...learned,...source])]
+ const related=shuffle(near.filter(n=>candidates.includes(n)))
+ const earlier=shuffle(learned.filter(n=>!deck.includes(n)))
+ const choices=[related[0],earlier[0],...related,...shuffle(candidates),...shuffle(ids)]
+ const others=[...new Set(choices)].filter(n=>n!=null&&n!==i)
+ options=shuffle(run.pair||[i,...others.slice(0,3)])
  run.alt=tab===2?!stats(i).alternate:!!stats(i).alternate&&Math.random()<.5
+ run.assisted=false
+ run.backwards=run.retry?!!run.retryRows[index].reverse:!!run.reverse[index]
 }
 const clueText=i=>birds[i].h[db.lang].split('. ')[0].replace(/\.$/,'')+'.'
 function quiz(){
  const i=deck[index],answered=picked!==null,r=results.at(-1),m=answered?r.mode:clue?2:db.photo
- const prompt=m===2?'<p>'+clueText(i)+'</p>':art(i,m,answered?r.alt:run.alt)
+ const reverse=m!==2&&run.backwards
+ const prompt=reverse?'':m===2?'<p>'+clueText(i)+'</p>':art(i,m,answered?r.alt:run.alt)
  const visible=answered||opened
  return `<div class="round">${heading('nav:'+tab,(index+1)+' / '+deck.length)}
  <div class="track"><div style="width:${100*(index+1)/deck.length}%"></div></div>
- <h1>${t('Který je to pták?','Which bird is this?')}<span class="sr"> ${index+1} / ${deck.length}</span></h1>
- <div class="frame" id="prompt">${prompt}</div>
- ${visible?`<div class="answers">${options.map((n,j)=>btn('pick:'+n,'<span>'+(answered&&n===i?icon('tick'):answered&&n===picked?icon('x'):j+1)+'</span>'+nameOf(n),answered&&n===i?'right':n===picked?'wrong':'','disabled')).join('')}</div>`:btn('show',t('Ukázat možnosti','Show choices'),'secondary reveal','disabled')}
+ <h1>${reverse?t('Najdi druh','Find')+' · '+nameOf(i):t('Který je to pták?','Which bird is this?')}<span class="sr"> ${index+1} / ${deck.length}</span></h1>
+ <div class="${reverse?'reversePrompt':'frame'}" id="prompt">${prompt}</div>
+ ${visible?`<div class="answers ${reverse?'pictures':''}">${options.map((n,j)=>{
+   const marker=answered&&n===i?icon('tick'):answered&&n===picked?icon('x'):j+1
+   const label=reverse?art(n,m,answered?r.alt:run.alt):nameOf(n)
+   return btn('pick:'+n,'<span>'+marker+'</span>'+label,answered&&n===i?'right':n===picked?'wrong':'','disabled'+(reverse?' aria-label="'+t('Obrázek ','Picture ')+(j+1)+'"':''))
+ }).join('')}</div>`:btn('show',t('Ukázat možnosti','Show choices'),'secondary reveal','disabled')}
  ${answered?`<div class="feedback" tabindex="-1" role="status"><b>${r.ok?t('Správně!','Correct!'):t('Správná odpověď','Correct answer')+' · '+nameOf(i)}</b>${primary('advance',index===deck.length-1?t('Výsledek','Results'):t('Dál','Next'))}</div>
  ${r.ok?birds[i].h[db.lang]:compare(r)}`:
  `<div class="tools">${btn('pick:-1',t('Nevím','I don’t know'),'unsure','disabled') +btn('describe',clue?t('Obrázek','Image'):t('Popis','Written clue'))}</div>`}</div>`
 }
 function loadPrompt(){
  const el=$('#prompt'),i=deck[index]
- const img=new Image()
+ const targets=run.backwards?options:[i]
  let failed=false
  function fail(){
   if(!el.isConnected||failed)return
@@ -234,17 +328,19 @@ function loadPrompt(){
   ready=true
   main.querySelectorAll('.answers button,.unsure,.reveal').forEach(b=>b.disabled=false)
  }
- if(clue)return enable()
- img.src=file(i,db.photo,run.alt)
+ if(clue||!opened)return enable()
  const timer=setTimeout(fail,12000)
- img.decode().then(enable,fail).finally(()=>clearTimeout(timer))
+ Promise.all(targets.map(n=>{const img=new Image();img.src=file(n,db.photo,run.alt);return img.decode()})).then(enable,fail).finally(()=>clearTimeout(timer))
 }
 function answer(n,skip=false){
  if(picked!==null||!skip&&(!ready||n!==-1&&!options.includes(n)))return
  const i=deck[index],s=stats(i),ok=n===i,now=Date.now(),mode=clue?2:db.photo
  picked=n;ready=false
- results.push({i,n,ok,skip,mode,alt:mode===1&&run.alt})
- if(!skip){
+ const row={i,n,ok,skip,mode,alt:mode===1&&run.alt,reverse:mode!==2&&!!run.backwards,assisted:!!run.assisted}
+ row.slot=run.retry?rowKey(run.retryRows[index]):index
+ results.push(row)
+ if(!run.retry)recordObservation(row)
+ if(!skip&&mode!==2&&!row.assisted){
   if(mode===1)s.alternate=run.alt
   if(ok){
    s.wins++
@@ -261,38 +357,51 @@ function advance(){
  if(++index<deck.length)return question()
  page='score'
  if(!run.retry)run.rows=results.slice()
- else run.fixed=[...new Set([...run.fixed,...results.filter(r=>r.ok).map(r=>r.i)])]
+ else run.fixed=[...new Set([...run.fixed,...results.filter(r=>r.ok).map(rowKey)])]
  if(tab===0&&remaining().length===0&&!db.done.includes(lesson))db.done.push(lesson)
  if(tab===2){
   const found=db.records.findIndex(x=>x.id===run.id)
   if(found<0)db.records.unshift(run)
-  else db.records[found]=run
+  else {
+   run.fixed=[...new Set([...db.records[found].fixed,...run.fixed])]
+   db.records[found]=run
+  }
   db.records=db.records.slice(0,30)
  }
  save()
 }
-const remaining=()=>run.rows.filter(r=>!r.ok&&!run.fixed.includes(r.i))
+const rowKey=r=>r.slot??r.i
+const corrected=(attempt,r)=>!r.ok&&attempt.fixed.includes(rowKey(r))
+const remaining=()=>run.rows.filter(r=>!r.ok&&!corrected(run,r))
+function scores(attempt){
+ const first=attempt.rows.every(r=>r.skip)?'—':count(attempt.rows)
+ const after=attempt.rows.filter(r=>r.ok||corrected(attempt,r)).length
+ const done=after===attempt.rows.length
+ const revised=after+' / '+attempt.rows.length
+ return `<span class="scoreline">${t('První pokus','First attempt')} <strong>${first}</strong></span>`+
+ (attempt.retry?`<span class="scoreline revised">${t('Po opravách','After corrections')} <strong>${revised}${done?' ✓':''}</strong></span>`:'')
+}
 function breakdown(rows){
  return [0,1,2].map(m=>{
-  let part=rows.filter(r=>r.mode===m&&!r.skip)
+  let part=rows.filter(r=>r.mode===m&&!r.skip&&!r.assisted)
   return part.length?modeName(m)+' '+count(part):''
- }).filter(Boolean).join(' · ')
+ }).concat(rows.some(r=>r.assisted&&!r.skip)?[t('S nápovědou','Assisted')+' '+count(rows.filter(r=>r.assisted))]:[]).filter(Boolean).join(' · ')
 }
 function compare(r){
- return '<div class="compare">'+[r.i,r.n].filter(i=>i>=0).map(i=>`<div>${art(i,r.mode===1,i===r.i&&r.alt)}<strong>${nameOf(i)}</strong><p>${birds[i].h[db.lang]}</p></div>`).join('')+'</div>'
+ return '<div class="compare">'+[r.i,r.n].filter(i=>i>=0).map(i=>`<div>${art(i,r.mode===1,(r.reverse||i===r.i)&&r.alt)}<strong>${nameOf(i)}</strong><p>${birds[i].h[db.lang]}</p></div>`).join('')+'</div>'
 }
 function score(){
  const errors=remaining(),skip=run.rows.filter(r=>r.skip).length
  const action=errors.length?primary('retry',t('Zopakovat chyby','Review mistakes')):tab===0&&lesson<lessons.length-1?primary('study:'+(lesson+1),t('Další lekce','Next lesson')):primary('nav:'+tab,t('Hotovo','Done'))
- return `<section class="panel results"><span class="eyebrow">${t('První pokus','First attempt')} · ${tab===2?scopeName(run.scope):tab===0?title(lesson):t('Procvičování','Practice')}</span>
- <h1>${count(run.rows)}</h1><p>${breakdown(run.rows)}
+ return `<section class="panel results"><span class="eyebrow">${tab===2?scopeName(run.scope):tab===0?title(lesson):t('Procvičování','Practice')}</span>
+ <h1 class="scores">${scores(run)}</h1><p>${run.retry?t('Původní výsledek · ','Original result · '):''}${breakdown(run.rows)}
  ${skip?'<br>'+t('Přeskočeno bez penalizace','Skipped without penalty')+' · '+skip:''}
- ${run.retry?'<br>'+t('Opraveno','Corrected')+' · '+run.fixed.length+' / '+run.rows.filter(r=>!r.ok).length:''}</p>
+</p>
  <div class="flex">${action+btn('nav:0',t('Všechny lekce','All lessons'),'secondary')}</div>
  ${run.rows.map(r=>`<div class="review">${r.mode===2?'':art(r.i,r.mode,r.alt)}<div><b>${nameOf(r.i)}</b>
  ${r.mode===2?'<p>'+clueText(r.i)+'</p>':''}
  ${r.ok?'':'<div class="miss">'+(r.skip?t('Přeskočeno','Skipped'):r.n===-1?t('Nevím','Unsure'):t('Tvá odpověď','Your answer')+' · '+nameOf(r.n))+'</div>'}
- ${run.fixed.includes(r.i)?t('Opraveno','Corrected'):''}</div>${icon(r.ok?'tick':'x')}</div>${r.ok?'':compare(r)}`).join('')}</section>`
+ ${corrected(run,r)?t('Opraveno','Corrected'):''}</div>${icon(r.ok||corrected(run,r)?'tick':'x')}</div>${r.ok?'':compare(r)}`).join('')}</section>`
 }
 let prior=null
 function navigate(n){
@@ -302,15 +411,17 @@ function dispatch(a,v){
  const n=Number(v),before=active()
  switch(a){
  case 'lang':db.lang=n;save();break
- case 'mode':db.photo=n;clue=false;save();break
+ case 'mode':if(page==='quiz'&&(db.photo!==n||clue))run.assisted=true;db.photo=n;clue=false;save();break
  case 'nav':navigate(n);break
+ case 'focus':targeted(v);break
+ case 'pair':targeted('pair',v.split('-').map(Number));break
  case 'filter':queryMode=v;break
  case 'study':case 'open':
   if(!replacePending())return
   learn(a==='open'?unit(n):n,a==='open'?n:null);break
  case 'prev':index--;break
  case 'next':if(++index===deck.length)begin(shuffle(deck));else seen();break
- case 'profile':atlasY=scrollY;detail=n;page='profile';break
+ case 'profile':tab=3;atlasY=scrollY;detail=n;page='profile';break
  case 'atlas':page='atlas';break
  case 'sources':if(page==='credits')return;prior=[page,scrollY];page='credits';break
  case 'back':page=prior[0];break
@@ -322,7 +433,7 @@ function dispatch(a,v){
  case 'reload':break
  case 'skip':answer(-2,true);break
  case 'show':opened=true;break
- case 'describe':clue=!clue;break
+ case 'describe':clue=!clue;run.assisted=true;break
  case 'advance':advance();break
  case 'resume':resume();break
  case 'discard':if(!replacePending())return;break
@@ -331,7 +442,7 @@ function dispatch(a,v){
   scope=run.scope;page='score';break
  case 'retry':
   if(!replacePending())return
-  begin(shuffle(remaining().map(r=>r.i)),true);break
+  begin([],true);break
  }
  if(active()||before&&page==='score')checkpoint()
  if(!before&&active()&&!history.state?.round)history.pushState({round:true},'')
@@ -377,7 +488,7 @@ document.addEventListener('change',e=>{
 document.addEventListener('keydown',e=>{
  if(e.repeat||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,select,textarea'))return
  if(page==='quiz'&&/^[1-4]$/.test(e.key))document.querySelectorAll('.answers button')[+e.key-1]?.click()
- if(e.key==='Enter'&&active()&&!e.target.closest('button,a'))$('.primary,.reveal')?.click()
+ if(e.key==='Enter'&&active()&&!e.target.closest('button,a,summary'))$('.primary,.reveal')?.click()
 })
-if(pending())resume()
+if(pending()){resume();if(run&&!run.reverse){run.reverse=[];if(run.retry)run.retryRows=deck.map(i=>({i}))}}
 render()

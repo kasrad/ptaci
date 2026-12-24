@@ -128,3 +128,37 @@ button{touch-action:manipulation}.specimen img{width:100%;height:100%;object-fit
 }
 .compare>div:only-child{grid-column:1/-1}
 details{margin:18px auto;max-width:940px}summary{cursor:pointer;font-weight:700}
+.insights{margin-top:22px}
+.insights h2{font-size:clamp(23px,4vw,32px)}
+.insights h3{margin:24px 0 6px}
+.insights p{font-size:14px;max-width:65ch}
+.insights .secondary{margin-top:14px}
+.stat,.scoreline{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%}
+.stat{border-top:1px solid var(--line);font-size:15px;min-height:56px;padding:8px 0}
+.stat span{flex:1}
+.stat b{white-space:nowrap;color:#8b442c;font-size:14px}
+.stat .sketch{height:60px;width:60px;flex:none}
+button.stat:hover{background:#f4f4ed}
+.scores{display:block;min-width:40%}
+.results h1.scores{font:700 19px/1.35 DM,Arial,sans-serif;letter-spacing:0}
+.scoreline{padding:5px 0}
+.scoreline strong{white-space:nowrap}
+.results h1 .scoreline strong{font:600 30px var(--serif)}
+.revised{color:#20513f;border-top:1px solid var(--line)}
+.revised strong{color:#206440}
+.results .scoreline:has(+.revised){color:#57675d;font-size:16px}
+.results h1 .scoreline:has(+.revised) strong{font-size:23px}
+.answers.pictures button{position:relative;justify-content:center;padding:6px;min-width:0;height:clamp(135px,28svh,260px)}
+.answers.pictures button>span:first-child{position:absolute;top:6px;left:6px;z-index:1;display:grid;background:#fffefaee;color:#153a2c;box-shadow:0 1px 5px #15211926;width:24px;height:24px}
+.answers.pictures button>.sketch{display:block;height:auto;width:auto;aspect-ratio:1;max-width:100%;height:min(100%,36vw);background-size:300% 300%;border-radius:0;background-color:transparent}
+.answers.pictures img{max-height:100%;max-width:100%;border-radius:8px}
+.answers.pictures button.right{border:3px solid #34733c}
+.answers.pictures button.wrong{border:3px solid #ac3e2e}
+@media(max-width:690px){
+ .history button{align-items:stretch;flex-direction:column;gap:2px}
+ .results h1.scores{font-size:16px}.results h1 .scoreline strong{font-size:22px}
+ .stat{font-size:14px;gap:6px}.stat .sketch{width:44px;height:44px}
+ .answers.pictures button{height:clamp(115px,min(43vw,calc(50svh - 158px)),245px)}
+ .answers.pictures button>span:first-child{height:20px;width:20px;font-size:11px;top:3px;left:3px}
+}
+.last{margin-top:16px;font-size:15px}.last>.scoreline{font-size:14px}
