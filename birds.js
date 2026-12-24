@@ -13,7 +13,14 @@ const birds = [
   "url": "https://commons.wikimedia.org/wiki/File:Eurasian_blue_tit_Lancashire.jpg",
   "by": "Francis Franklin",
   "lic": "CC BY-SA 3.0",
-  "href": "https://creativecommons.org/licenses/by-sa/3.0"
+  "href": "https://creativecommons.org/licenses/by-sa/3.0",
+  "winter": 19248,
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Parus_caeruleus_EM1B1832_%2840967518404%29.jpg",
+   "by": "Bengt Nyman from Vaxholm, Sweden",
+   "lic": "CC BY 2.0",
+   "href": "https://creativecommons.org/licenses/by/2.0"
+  }
  },
  {
   "id": 1,
@@ -29,7 +36,14 @@ const birds = [
   "url": "https://commons.wikimedia.org/wiki/File:Great_tit_%28Parus_major%29%2C_Parc_du_Rouge-Cloitre%2C_For%C3%AAt_de_Soignes%2C_Brussels_%2826194636951%29.jpg",
   "by": "Frank Vassen from Brussels, Belgium",
   "lic": "CC BY 2.0",
-  "href": "https://creativecommons.org/licenses/by/2.0"
+  "href": "https://creativecommons.org/licenses/by/2.0",
+  "winter": 24645,
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Birds_of_Sweden_2016_37.jpg",
+   "by": "Bengt Nyman",
+   "lic": "CC BY-SA 4.0",
+   "href": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
  },
  {
   "id": 2,
@@ -45,7 +59,14 @@ const birds = [
   "url": "https://commons.wikimedia.org/wiki/File:Erithacus_rubecula_with_cocked_head.jpg",
   "by": "Francis C. Franklin",
   "lic": "CC BY-SA 3.0",
-  "href": "https://creativecommons.org/licenses/by-sa/3.0"
+  "href": "https://creativecommons.org/licenses/by-sa/3.0",
+  "winter": 10401,
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Rouge-gorge_%C3%A0_une_mangeoire.jpg",
+   "by": "Bontempi1953",
+   "lic": "CC BY-SA 4.0",
+   "href": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
  },
  {
   "id": 3,
@@ -61,7 +82,14 @@ const birds = [
   "url": "https://commons.wikimedia.org/wiki/File:Common_Blackbird.jpg",
   "by": "Andreas Trepte",
   "lic": "CC BY-SA 2.5",
-  "href": "https://creativecommons.org/licenses/by-sa/2.5"
+  "href": "https://creativecommons.org/licenses/by-sa/2.5",
+  "winter": 19520,
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Common_Blackbird_%28Turdus_merula_mauritanicus%29_female.jpg",
+   "by": "Charles J. Sharp",
+   "lic": "CC BY-SA 4.0",
+   "href": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
  },
  {
   "id": 4,
@@ -77,7 +105,14 @@ const birds = [
   "url": "https://commons.wikimedia.org/wiki/File:House_sparrow_male_in_Prospect_Park_%2853532%29.jpg",
   "by": "Rhododendrites",
   "lic": "CC BY-SA 4.0",
-  "href": "https://creativecommons.org/licenses/by-sa/4.0"
+  "href": "https://creativecommons.org/licenses/by-sa/4.0",
+  "winter": 10559,
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:House_Sparrow,_England_-_May_09.jpg",
+   "by": "Diliff",
+   "lic": "CC BY-SA 3.0",
+   "href": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
  },
  {
   "id": 5,
@@ -93,7 +128,14 @@ const birds = [
   "url": "https://commons.wikimedia.org/wiki/File:Tree_Sparrow_August_2007_Osaka_Japan.jpg",
   "by": "Laitche",
   "lic": "Public domain",
-  "href": "https://commons.wikimedia.org/wiki/File:Tree_Sparrow_August_2007_Osaka_Japan.jpg"
+  "href": "https://commons.wikimedia.org/wiki/File:Tree_Sparrow_August_2007_Osaka_Japan.jpg",
+  "winter": 12098,
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Tree-Sparrow-2009-16-02.jpg",
+   "by": "Andreas Trepte",
+   "lic": "CC BY-SA 2.5",
+   "href": "https://creativecommons.org/licenses/by-sa/2.5"
+  }
  },
  {
   "id": 6,
@@ -109,7 +151,14 @@ const birds = [
   "url": "https://commons.wikimedia.org/wiki/File:Male_Chaffinch_-_Fringilla_coelebs.jpg",
   "by": "caroline legg",
   "lic": "CC BY 2.0",
-  "href": "https://creativecommons.org/licenses/by/2.0"
+  "href": "https://creativecommons.org/licenses/by/2.0",
+  "winter": 8939,
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Common_chaffinch_%28Fringilla_coelebs%29_female_Drenthe.jpg",
+   "by": "Charles J. Sharp",
+   "lic": "CC BY-SA 4.0",
+   "href": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
  },
  {
   "id": 7,
@@ -125,7 +174,14 @@ const birds = [
   "url": "https://commons.wikimedia.org/wiki/File:072_Wild_European_goldfinch_at_the_Parc_Jura_vaudois_Photo_by_Giles_Laurent.jpg",
   "by": "Giles Laurent",
   "lic": "CC BY-SA 4.0",
-  "href": "https://creativecommons.org/licenses/by-sa/4.0"
+  "href": "https://creativecommons.org/licenses/by-sa/4.0",
+  "winter": 4864,
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Carduelis_carduelis_EM1B1001_%2841169717352%29.jpg",
+   "by": "Bengt Nyman from Vaxholm, Sweden",
+   "lic": "CC BY 2.0",
+   "href": "https://creativecommons.org/licenses/by/2.0"
+  }
  },
  {
   "id": 8,
@@ -141,7 +197,14 @@ const birds = [
   "url": "https://commons.wikimedia.org/wiki/File:Chloris_chloris_%28profile%29.jpg",
   "by": "Martin Kunz",
   "lic": "CC BY 4.0",
-  "href": "https://creativecommons.org/licenses/by/4.0"
+  "href": "https://creativecommons.org/licenses/by/4.0",
+  "winter": 6148,
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Carduelis_chloris_Jarom%C4%9B%C5%99_2013_3.jpg",
+   "by": "Karelj",
+   "lic": "CC BY-SA 3.0",
+   "href": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
  },
  {
   "id": 9,
@@ -157,7 +220,14 @@ const birds = [
   "url": "https://commons.wikimedia.org/wiki/File:Bullfinch_male.jpg",
   "by": "Francis Franklin",
   "lic": "CC BY-SA 3.0",
-  "href": "https://creativecommons.org/licenses/by-sa/3.0"
+  "href": "https://creativecommons.org/licenses/by-sa/3.0",
+  "winter": 2622,
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Pyrrhula_pyrrhula_female_2.jpg",
+   "by": "Francis C. Franklin",
+   "lic": "CC BY-SA 3.0",
+   "href": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
  },
  {
   "id": 10,
@@ -173,7 +243,14 @@ const birds = [
   "url": "https://commons.wikimedia.org/wiki/File:Kleiber_Sitta_europaea-0447.jpg",
   "by": "Isiwal",
   "lic": "CC BY-SA 4.0",
-  "href": "https://creativecommons.org/licenses/by-sa/4.0"
+  "href": "https://creativecommons.org/licenses/by-sa/4.0",
+  "winter": 10319,
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Eurasian_nuthatch_%28Sitta_europaea_caesia%29.jpg",
+   "by": "Charles J. Sharp",
+   "lic": "CC BY-SA 4.0",
+   "href": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
  },
  {
   "id": 11,
@@ -189,7 +266,14 @@ const birds = [
   "url": "https://commons.wikimedia.org/wiki/File:Great_spotted_woodpecker_%28Dendrocopos_major%29_male_Drenthe.jpg",
   "by": "Charles J. Sharp",
   "lic": "CC BY-SA 4.0",
-  "href": "https://creativecommons.org/licenses/by-sa/4.0"
+  "href": "https://creativecommons.org/licenses/by-sa/4.0",
+  "winter": 11512,
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Great_spotted_woodpecker_%28Dendrocopos_major%29_female_Drenthe.jpg",
+   "by": "Charles J. Sharp",
+   "lic": "CC BY-SA 4.0",
+   "href": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
  },
  {
   "id": 12,
@@ -205,7 +289,14 @@ const birds = [
   "url": "https://commons.wikimedia.org/wiki/File:%D0%96%D0%BE%D0%B2%D0%BD%D0%B0_%D0%B7%D0%B5%D0%BB%D0%B5%D0%BD%D0%B0_%28Picus_viridis%29.jpg",
   "by": "Ryzhkov Sergey",
   "lic": "CC BY-SA 4.0",
-  "href": "https://creativecommons.org/licenses/by-sa/4.0"
+  "href": "https://creativecommons.org/licenses/by-sa/4.0",
+  "winter": 1018,
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Mrs_woodpecker_%2826614377792%29.jpg",
+   "by": "hedera.baltica from Wrocław, Poland",
+   "lic": "CC BY-SA 2.0",
+   "href": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": 13,
@@ -221,7 +312,14 @@ const birds = [
   "url": "https://commons.wikimedia.org/wiki/File:Garrulus_glandarius_1_Luc_Viatour.jpg",
   "by": "Luc Viatour",
   "lic": "CC BY-SA 3.0",
-  "href": "https://creativecommons.org/licenses/by-sa/3.0/"
+  "href": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "winter": 5565,
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Eurasian_Jay_Dugalbitta_Chamoli_Uttarakhand_India_13.06.2013.jpg",
+   "by": "Dibyendu Ash",
+   "lic": "CC BY-SA 3.0",
+   "href": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
  },
  {
   "id": 14,
@@ -237,7 +335,14 @@ const birds = [
   "url": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%BE%D0%B2%D0%B3%D0%BE%D1%85%D0%B2%D0%BE%D1%81%D1%82%D0%B0_2.jpg",
   "by": "Ігор Червоненко",
   "lic": "CC BY-SA 4.0",
-  "href": "https://creativecommons.org/licenses/by-sa/4.0"
+  "href": "https://creativecommons.org/licenses/by-sa/4.0",
+  "winter": 2772,
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Long-tailed_tit_%2874940%29.jpg",
+   "by": "Rhododendrites",
+   "lic": "CC BY-SA 4.0",
+   "href": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
  },
  {
   "id": 15,
@@ -253,7 +358,14 @@ const birds = [
   "url": "https://commons.wikimedia.org/wiki/File:Eurasian_magpie_2024_03_03_02.jpg",
   "by": "Alexis Lours",
   "lic": "CC BY 4.0",
-  "href": "https://creativecommons.org/licenses/by/4.0"
+  "href": "https://creativecommons.org/licenses/by/4.0",
+  "winter": 7968,
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Pica_pica_in_flight_cropped.jpg",
+   "by": "Stefania.foto6",
+   "lic": "CC0",
+   "href": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
  },
  {
   "id": 16,
@@ -269,7 +381,14 @@ const birds = [
   "url": "https://commons.wikimedia.org/wiki/File:Nordic_jackdaw_%2852563242448%29.jpg",
   "by": "hedera.baltica from Wrocław, Poland",
   "lic": "CC BY-SA 2.0",
-  "href": "https://creativecommons.org/licenses/by-sa/2.0"
+  "href": "https://creativecommons.org/licenses/by-sa/2.0",
+  "winter": 423,
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Birds_of_Sweden_2016_53.jpg",
+   "by": "Bengt Nyman",
+   "lic": "CC BY-SA 4.0",
+   "href": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
  },
  {
   "id": 17,
@@ -285,7 +404,14 @@ const birds = [
   "url": "https://commons.wikimedia.org/wiki/File:Hooded_Crow_%28Corvus_cornix%29_City_Park%2C_Skopje%2C_North_Macedonia.jpg",
   "by": "Chuck Homler d/b/a Focus On Wildlife",
   "lic": "CC BY-SA 4.0",
-  "href": "https://creativecommons.org/licenses/by-sa/4.0"
+  "href": "https://creativecommons.org/licenses/by-sa/4.0",
+  "winter": 194,
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Hooded_crow_%28Corvus_cornix_cornix%29_Kemeri.jpg",
+   "by": "Charles J. Sharp",
+   "lic": "CC BY-SA 4.0",
+   "href": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
  },
  {
   "id": 18,
@@ -301,7 +427,14 @@ const birds = [
   "url": "https://commons.wikimedia.org/wiki/File:Rook_%28Corvus_frugilegus%29_Heligan.jpg",
   "by": "Charles J. Sharp",
   "lic": "CC BY-SA 4.0",
-  "href": "https://creativecommons.org/licenses/by-sa/4.0"
+  "href": "https://creativecommons.org/licenses/by-sa/4.0",
+  "winter": 635,
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Corvus_frugilegus_%E2%80%93_Rook_%E2%80%93_Gawron.jpg",
+   "by": "Krigore",
+   "lic": "CC BY-SA 4.0",
+   "href": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
  },
  {
   "id": 19,
@@ -317,7 +450,13 @@ const birds = [
   "url": "https://commons.wikimedia.org/wiki/File:Common_starling_%28Sturnus_vulgaris%29_breeding_male_Marken.jpg",
   "by": "Charles J. Sharp",
   "lic": "CC BY-SA 4.0",
-  "href": "https://creativecommons.org/licenses/by-sa/4.0"
+  "href": "https://creativecommons.org/licenses/by-sa/4.0",
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Common_starling_%28Sturnus_vulgaris%29_non_breeding_Drenthe_2.jpg",
+   "by": "Charles J. Sharp",
+   "lic": "CC BY-SA 4.0",
+   "href": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
  },
  {
   "id": 20,
@@ -333,7 +472,14 @@ const birds = [
   "url": "https://commons.wikimedia.org/wiki/File:Columba_palumbus_EM1B1397_%2827445478998%29.jpg",
   "by": "Bengt Nyman from Vaxholm, Sweden",
   "lic": "CC BY 2.0",
-  "href": "https://creativecommons.org/licenses/by/2.0"
+  "href": "https://creativecommons.org/licenses/by/2.0",
+  "winter": 187,
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Common_wood_pigeon.jpg",
+   "by": "Astrochamp",
+   "lic": "CC BY-SA 4.0",
+   "href": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
  },
  {
   "id": 21,
@@ -349,7 +495,14 @@ const birds = [
   "url": "https://commons.wikimedia.org/wiki/File:2022-04-06_Streptopelia_decaocto%2C_Plovdiv%2C_Bulgaria_1.jpg",
   "by": "stevem4560",
   "lic": "CC BY 4.0",
-  "href": "https://creativecommons.org/licenses/by/4.0"
+  "href": "https://creativecommons.org/licenses/by/4.0",
+  "winter": 11099,
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Streptopelia_decaocto_--_Eurasian_collared_dove_%28pair_of_individuals,_photograph_by_Shantanu_Kuveskar%29.jpg",
+   "by": "Shantanu Kuveskar",
+   "lic": "CC BY 4.0",
+   "href": "https://creativecommons.org/licenses/by/4.0"
+  }
  },
  {
   "id": 22,
@@ -365,7 +518,14 @@ const birds = [
   "url": "https://commons.wikimedia.org/wiki/File:Golab_miejski.jpg",
   "by": "Cezary Piwowarski",
   "lic": "CC BY-SA 4.0",
-  "href": "https://creativecommons.org/licenses/by-sa/4.0"
+  "href": "https://creativecommons.org/licenses/by-sa/4.0",
+  "winter": 1263,
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Holub,_Lede%C4%8D_nad_S%C3%A1zavou_2019_02.jpg",
+   "by": "Tadeáš Bednarz",
+   "lic": "CC BY-SA 4.0",
+   "href": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
  },
  {
   "id": 23,
@@ -381,7 +541,14 @@ const birds = [
   "url": "https://commons.wikimedia.org/wiki/File:Rougequeue_noir_ichkeul058_%28cropped%29.jpg",
   "by": "El Golli Mohamed",
   "lic": "CC BY-SA 4.0",
-  "href": "https://creativecommons.org/licenses/by-sa/4.0"
+  "href": "https://creativecommons.org/licenses/by-sa/4.0",
+  "winter": 138,
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Rougequeue_noir_Douga006.jpg",
+   "by": "El Golli Mohamed",
+   "lic": "CC BY-SA 4.0",
+   "href": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
  },
  {
   "id": 24,
@@ -397,7 +564,13 @@ const birds = [
   "url": "https://commons.wikimedia.org/wiki/File:20180415_015_Winterswijk_Witte_kwikstaart_%2840785272624%29.jpg",
   "by": "Jac. Janssen from BAARLO LB, NL",
   "lic": "CC BY 2.0",
-  "href": "https://creativecommons.org/licenses/by/2.0"
+  "href": "https://creativecommons.org/licenses/by/2.0",
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:White_wagtail_female_first_summer.jpg",
+   "by": "Andreas Trepte",
+   "lic": "CC BY-SA 2.5",
+   "href": "https://creativecommons.org/licenses/by-sa/2.5"
+  }
  },
  {
   "id": 25,
@@ -413,7 +586,13 @@ const birds = [
   "url": "https://commons.wikimedia.org/wiki/File:Rauchschwalbe_Hirundo_rustica.jpg",
   "by": "Andreas Trepte",
   "lic": "CC BY-SA 2.5",
-  "href": "https://creativecommons.org/licenses/by-sa/2.5"
+  "href": "https://creativecommons.org/licenses/by-sa/2.5",
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:BarnSwallow_cajay.jpg",
+   "by": "JJ Cadiz, Cajay",
+   "lic": "CC BY 3.0",
+   "href": "https://creativecommons.org/licenses/by/3.0"
+  }
  },
  {
   "id": 26,
@@ -429,7 +608,13 @@ const birds = [
   "url": "https://commons.wikimedia.org/wiki/File:Mehlschwalbe_Delichon_urbicum.jpg",
   "by": "Andreas Trepte",
   "lic": "CC BY-SA 2.5",
-  "href": "https://creativecommons.org/licenses/by-sa/2.5"
+  "href": "https://creativecommons.org/licenses/by-sa/2.5",
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Delichon_urbicum-gathering_mud.jpg",
+   "by": "Peterwchen",
+   "lic": "CC BY-SA 4.0",
+   "href": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
  },
  {
   "id": 27,
@@ -445,7 +630,13 @@ const birds = [
   "url": "https://commons.wikimedia.org/wiki/File:Common_Swift_2025_07_18_02_%28cropped%29.jpg",
   "by": "Alexis Lours",
   "lic": "CC BY 4.0",
-  "href": "https://creativecommons.org/licenses/by/4.0"
+  "href": "https://creativecommons.org/licenses/by/4.0",
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Apus_apus_01.jpg",
+   "by": "Paweł Kuźniar ( Jojo_1 , Jojo )",
+   "lic": "CC BY-SA 3.0",
+   "href": "https://creativecommons.org/licenses/by-sa/3.0/"
+  }
  },
  {
   "id": 28,
@@ -461,7 +652,14 @@ const birds = [
   "url": "https://commons.wikimedia.org/wiki/File:Common_Buzzard_by_caroline_legg_%28cropped%29.jpg",
   "by": "caroline legg",
   "lic": "CC BY 2.0",
-  "href": "https://creativecommons.org/licenses/by/2.0"
+  "href": "https://creativecommons.org/licenses/by/2.0",
+  "winter": 895,
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Buteo_buteo_-Netherlands-8.jpg",
+   "by": "Arend from Oosterhout, Netherlands",
+   "lic": "CC BY 2.0",
+   "href": "https://creativecommons.org/licenses/by/2.0"
+  }
  },
  {
   "id": 29,
@@ -477,7 +675,14 @@ const birds = [
   "url": "https://commons.wikimedia.org/wiki/File:Common_kestrel_falco_tinnunculus.jpg",
   "by": "Andreas Trepte",
   "lic": "CC BY-SA 2.5",
-  "href": "https://creativecommons.org/licenses/by-sa/2.5"
+  "href": "https://creativecommons.org/licenses/by-sa/2.5",
+  "winter": 951,
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Common_Kestrel_Falco_tinnunculus_Tal_Chappar_Rajasthan_India_14.02.2013.jpg",
+   "by": "Dibyendu Ash",
+   "lic": "CC BY-SA 3.0",
+   "href": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
  },
  {
   "id": 30,
@@ -493,7 +698,14 @@ const birds = [
   "url": "https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_male_female_quadrat.jpg",
   "by": "Richard Bartz",
   "lic": "CC BY-SA 2.5",
-  "href": "https://creativecommons.org/licenses/by-sa/2.5"
+  "href": "https://creativecommons.org/licenses/by-sa/2.5",
+  "winter": 510,
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:2015_Kaczka_krzy%C5%BCowka_w_wodzie_%28samiec%29_%28tight_crop%29.jpg",
+   "by": "Jacek Halicki",
+   "lic": "CC BY-SA 4.0",
+   "href": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
  },
  {
   "id": 31,
@@ -509,7 +721,13 @@ const birds = [
   "url": "https://commons.wikimedia.org/wiki/File:CygneVaires.jpg",
   "by": "Sanchezn",
   "lic": "CC BY-SA 3.0",
-  "href": "https://creativecommons.org/licenses/by-sa/3.0"
+  "href": "https://creativecommons.org/licenses/by-sa/3.0",
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:092_Wild_Mute_swan_in_flight_at_Lake_Geneva_during_golden_hour_of_sunset_Photo_by_Giles_Laurent.jpg",
+   "by": "Giles Laurent",
+   "lic": "CC BY-SA 4.0",
+   "href": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
  },
  {
   "id": 32,
@@ -525,7 +743,13 @@ const birds = [
   "url": "https://commons.wikimedia.org/wiki/File:Eurasian_Coot_2023_11_25_03.jpg",
   "by": "Alexis Lours",
   "lic": "CC BY 4.0",
-  "href": "https://creativecommons.org/licenses/by/4.0"
+  "href": "https://creativecommons.org/licenses/by/4.0",
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Eurasian_coot_%28Fulica_atra%29_with_chicks.jpg",
+   "by": "Charles J. Sharp",
+   "lic": "CC BY-SA 4.0",
+   "href": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
  },
  {
   "id": 33,
@@ -541,7 +765,13 @@ const birds = [
   "url": "https://commons.wikimedia.org/wiki/File:Common_moorhen_%28Gallinula_chloropus%29_France.jpg",
   "by": "Alexis Lours",
   "lic": "CC BY 4.0",
-  "href": "https://creativecommons.org/licenses/by/4.0"
+  "href": "https://creativecommons.org/licenses/by/4.0",
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Common_moorhen_%28Gallinula_chloropus%29_B%C3%BCrgerpark.jpg",
+   "by": "Charles J. Sharp",
+   "lic": "CC BY-SA 4.0",
+   "href": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
  },
  {
   "id": 34,
@@ -557,7 +787,13 @@ const birds = [
   "url": "https://commons.wikimedia.org/wiki/File:Podiceps_cristatus_2_-_Lake_Dulverton.jpg",
   "by": "JJ Harrison ( https://www.jjharrison.com.au/ )",
   "lic": "CC BY-SA 3.0",
-  "href": "https://creativecommons.org/licenses/by-sa/3.0"
+  "href": "https://creativecommons.org/licenses/by-sa/3.0",
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Great_Crested_Grebe_%28Podiceps_cristatus%29_%2826662808186%29.jpg",
+   "by": "Bernard DUPONT from FRANCE",
+   "lic": "CC BY-SA 2.0",
+   "href": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": 35,
@@ -573,7 +809,14 @@ const birds = [
   "url": "https://commons.wikimedia.org/wiki/File:Il_pescatore_solitario.jpg",
   "by": "Giacomo Cimino ( foto.giacomocimino.workers.dev · @giacomociminoph )",
   "lic": "CC BY-SA 4.0",
-  "href": "https://creativecommons.org/licenses/by-sa/4.0"
+  "href": "https://creativecommons.org/licenses/by-sa/4.0",
+  "winter": 397,
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Grey_Heron._AMSM4086.jpg",
+   "by": "Savithri Singh",
+   "lic": "CC BY-SA 4.0",
+   "href": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
  },
  {
   "id": 36,
@@ -589,7 +832,13 @@ const birds = [
   "url": "https://commons.wikimedia.org/wiki/File:White_stork_%28Ciconia_ciconia%29_Bia%C5%82owieza.jpg",
   "by": "Charles J. Sharp",
   "lic": "CC BY-SA 4.0",
-  "href": "https://creativecommons.org/licenses/by-sa/4.0"
+  "href": "https://creativecommons.org/licenses/by-sa/4.0",
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:White_Stork.jpg",
+   "by": "Andreas Trepte",
+   "lic": "CC BY-SA 2.5",
+   "href": "https://creativecommons.org/licenses/by-sa/2.5"
+  }
  },
  {
   "id": 37,
@@ -605,7 +854,13 @@ const birds = [
   "url": "https://commons.wikimedia.org/wiki/File:Chroicocephalus_ridibundus_%28summer%29.jpg",
   "by": "Hans Hillewaert",
   "lic": "CC BY-SA 3.0",
-  "href": "https://creativecommons.org/licenses/by-sa/3.0"
+  "href": "https://creativecommons.org/licenses/by-sa/3.0",
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Black-headed_gull_%2805557%29.jpg",
+   "by": "Rhododendrites",
+   "lic": "CC BY-SA 4.0",
+   "href": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
  },
  {
   "id": 38,
@@ -621,7 +876,13 @@ const birds = [
   "url": "https://commons.wikimedia.org/wiki/File:Alcedo_atthis_-England-8_%28cropped%29.jpg",
   "by": "Tony Wood",
   "lic": "CC BY 2.0",
-  "href": "https://creativecommons.org/licenses/by/2.0"
+  "href": "https://creativecommons.org/licenses/by/2.0",
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Common_kingfisher_%28Alcedo_atthis_ispida%29_female.jpg",
+   "by": "Charles J. Sharp",
+   "lic": "CC BY-SA 4.0",
+   "href": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
  },
  {
   "id": 39,
@@ -637,7 +898,14 @@ const birds = [
   "url": "https://commons.wikimedia.org/wiki/File:2021-05-05_Phalacrocorax_carbo_carbo%2C_Killingworth_Lake%2C_Northumberland_1-1.jpg",
   "by": "MPF",
   "lic": "CC BY-SA 4.0",
-  "href": "https://creativecommons.org/licenses/by-sa/4.0"
+  "href": "https://creativecommons.org/licenses/by-sa/4.0",
+  "winter": 248,
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Great_Cormorant_%28Phalacrocorax_carbo%29_%2853433200109%29.jpg",
+   "by": "Birds of Gilgit-Baltistan from Aliabad, Hunza, Pakistan",
+   "lic": "CC BY-SA 2.0",
+   "href": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": 40,
@@ -653,7 +921,14 @@ const birds = [
   "url": "https://commons.wikimedia.org/wiki/File:Goldammer_Emberiza_citrinella.jpg",
   "by": "Andreas Trepte",
   "lic": "CC BY-SA 2.5",
-  "href": "https://creativecommons.org/licenses/by-sa/2.5"
+  "href": "https://creativecommons.org/licenses/by-sa/2.5",
+  "winter": 453,
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Goldammer_%281%29_%2834888569141%29.jpg",
+   "by": "Kathy Büscher from Rinteln, Deutschland",
+   "lic": "CC BY 2.0",
+   "href": "https://creativecommons.org/licenses/by/2.0"
+  }
  },
  {
   "id": 41,
@@ -669,7 +944,13 @@ const birds = [
   "url": "https://commons.wikimedia.org/wiki/File:Skylark_2,_Lake_District,_England_-_June_2009.jpg",
   "by": "User:Diliff",
   "lic": "CC BY-SA 3.0",
-  "href": "https://creativecommons.org/licenses/by-sa/3.0"
+  "href": "https://creativecommons.org/licenses/by-sa/3.0",
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:20240609_Feldlerche_%28Alauda_arvensis%29.jpg",
+   "by": "Matthias Bethke",
+   "lic": "CC BY-SA 4.0",
+   "href": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
  },
  {
   "id": 42,
@@ -685,7 +966,14 @@ const birds = [
   "url": "https://commons.wikimedia.org/wiki/File:Phasianus_colchicus_Oulu_20200524_02.jpg",
   "by": "Estormiz",
   "lic": "CC0",
-  "href": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  "href": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "winter": 441,
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Phasianus_colchicus_-Rutland_Water_-female-8.jpg",
+   "by": "Andy  Vernon",
+   "lic": "CC BY 2.0",
+   "href": "https://creativecommons.org/licenses/by/2.0"
+  }
  },
  {
   "id": 43,
@@ -701,7 +989,13 @@ const birds = [
   "url": "https://commons.wikimedia.org/wiki/File:Stonechat_%28Saxicola_rubicola%29_male%2C_Beaulieu%2C_Hampshire.jpg",
   "by": "Charles J. Sharp",
   "lic": "CC BY-SA 4.0",
-  "href": "https://creativecommons.org/licenses/by-sa/4.0"
+  "href": "https://creativecommons.org/licenses/by-sa/4.0",
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Saxicola_rubicola_-Belgium_-female-8_%281%29.jpg",
+   "by": "Frank Vassen from Brussels, Belgium",
+   "lic": "CC BY 2.0",
+   "href": "https://creativecommons.org/licenses/by/2.0"
+  }
  },
  {
   "id": 44,
@@ -717,7 +1011,13 @@ const birds = [
   "url": "https://commons.wikimedia.org/wiki/File:Carduelis_cannabina_-England_-male-8.jpg",
   "by": "Joe Pell",
   "lic": "CC BY 2.0",
-  "href": "https://creativecommons.org/licenses/by/2.0"
+  "href": "https://creativecommons.org/licenses/by/2.0",
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Common_linnet_%28Linaria_cannabina_mediterranea%29_male.jpg",
+   "by": "Charles J. Sharp",
+   "lic": "CC BY-SA 4.0",
+   "href": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
  },
  {
   "id": 45,
@@ -733,7 +1033,13 @@ const birds = [
   "url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B5%D0%B2%D1%87%D0%B8%D0%B9_%D0%B4%D1%80%D0%BE%D0%B7%D0%B4_%D0%BD%D0%B0_%D0%BF%D0%B5%D0%BD%D1%8C%D0%BA%D0%B5_%28Turdus_philomelos%29%2C_%D0%91%D0%B8%D1%82%D1%86%D0%B5%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D0%BB%D0%B5%D1%81.jpg",
   "by": "Dion Art",
   "lic": "CC BY-SA 4.0",
-  "href": "https://creativecommons.org/licenses/by-sa/4.0"
+  "href": "https://creativecommons.org/licenses/by-sa/4.0",
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Song_thrush_%28Turdus_philomelos_philomelos%29.jpg",
+   "by": "Charles J. Sharp",
+   "lic": "CC BY-SA 4.0",
+   "href": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
  },
  {
   "id": 46,
@@ -749,7 +1055,13 @@ const birds = [
   "url": "https://commons.wikimedia.org/wiki/File:Eurasian_blackcap_%28Sylvia_atricapilla%29_male_Drenthe.jpg",
   "by": "Charles J. Sharp",
   "lic": "CC BY-SA 4.0",
-  "href": "https://creativecommons.org/licenses/by-sa/4.0"
+  "href": "https://creativecommons.org/licenses/by-sa/4.0",
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Curruca_Capirotada.%28_Sylvia_atricapilla_heineken%29%28%E2%99%82%29_%285215354550%29.jpg",
+   "by": "Juan Emilio from Las Palmas de Gran Canaria, España",
+   "lic": "CC BY-SA 2.0",
+   "href": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
  },
  {
   "id": 47,
@@ -765,7 +1077,13 @@ const birds = [
   "url": "https://commons.wikimedia.org/wiki/File:Common_Chiffchaff_in_Baruipur_December_2023_by_Tisha_Mukherjee_01.jpg",
   "by": "Tisha Mukherjee",
   "lic": "CC BY-SA 4.0",
-  "href": "https://creativecommons.org/licenses/by-sa/4.0"
+  "href": "https://creativecommons.org/licenses/by-sa/4.0",
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Common_Chiffchaff.jpg",
+   "by": "Munish Jauhar",
+   "lic": "CC BY-SA 3.0",
+   "href": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
  },
  {
   "id": 48,
@@ -781,7 +1099,14 @@ const birds = [
   "url": "https://commons.wikimedia.org/wiki/File:Eurasian_wren_2023_12_31_02.jpg",
   "by": "Alexis Lours",
   "lic": "CC BY 4.0",
-  "href": "https://creativecommons.org/licenses/by/4.0"
+  "href": "https://creativecommons.org/licenses/by/4.0",
+  "winter": 701,
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Troglodyte_mignon_%28Troglodytes_troglodytes_kabylorum%29,_Tunisia_%28crop%29.jpg",
+   "by": "Original: Slim Alileche ; this edit: MPF",
+   "lic": "CC BY-SA 4.0",
+   "href": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
  },
  {
   "id": 49,
@@ -797,6 +1122,427 @@ const birds = [
   "url": "https://commons.wikimedia.org/wiki/File:Coal_Tit_2026_03_23.jpg",
   "by": "Alexis Lours",
   "lic": "CC BY 4.0",
-  "href": "https://creativecommons.org/licenses/by/4.0"
+  "href": "https://creativecommons.org/licenses/by/4.0",
+  "winter": 2707,
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Coal_tit_UK09.JPG",
+   "by": "Aviceda",
+   "lic": "CC BY-SA 3.0",
+   "href": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": 50,
+  "n": [
+   "Dlask tlustozobý",
+   "Hawfinch"
+  ],
+  "lat": "Coccothraustes coccothraustes",
+  "h": [
+   "Mohutný kuželovitý zobák, široká hlava a černá skvrna pod zobákem.",
+   "A huge conical bill, a broad head and a black patch under the bill."
+  ],
+  "winter": 4524,
+  "url": "https://commons.wikimedia.org/wiki/File:Hawfinch_%28Coccothraustes_coccothraustes%29_male_Drenthe.jpg",
+  "by": "Charles J. Sharp",
+  "lic": "CC BY-SA 4.0",
+  "href": "https://creativecommons.org/licenses/by-sa/4.0",
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Hawfinch_%28Coccothraustes_coccothraustes%29_female_Drenthe.jpg",
+   "by": "Charles J. Sharp",
+   "lic": "CC BY-SA 4.0",
+   "href": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": 51,
+  "n": [
+   "Sýkora babka",
+   "Marsh tit"
+  ],
+  "lat": "Poecile palustris",
+  "h": [
+   "Lesklá černá čepička a malá náprsenka. Křídlo bývá jednobarevné. Od lužní ji nejlépe rozliší hlas.",
+   "Glossy black cap, small bib and usually plain wings. Voice is the best way to separate it from a willow tit."
+  ],
+  "winter": 3417,
+  "url": "https://commons.wikimedia.org/wiki/File:Sumpfmeise_im_NSG_Hirschacker_und_Dossenwald_2.jpg",
+  "by": "Stephan Sprinz",
+  "lic": "CC BY 4.0",
+  "href": "https://creativecommons.org/licenses/by/4.0",
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Poecile_palustris_crop_2769.jpg",
+   "by": "Bogbumper",
+   "lic": "CC BY-SA 3.0",
+   "href": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": 52,
+  "n": [
+   "Sýkora parukářka",
+   "European crested tit"
+  ],
+  "lat": "Lophophanes cristatus",
+  "h": [
+   "Špičatá černobílá chocholka a černá linka kolem bílé tváře.",
+   "A pointed black-and-white crest and a dark line curving around the white cheek."
+  ],
+  "winter": 1032,
+  "url": "https://commons.wikimedia.org/wiki/File:Lophophanes_cristatus_-_01.jpg",
+  "by": "Carlos Delgado",
+  "lic": "CC BY-SA 4.0",
+  "href": "https://creativecommons.org/licenses/by-sa/4.0",
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Lophophanes_cristatus_Luc_Viatour_5.jpg",
+   "by": "Luc Viatour",
+   "lic": "CC BY-SA 3.0",
+   "href": "https://creativecommons.org/licenses/by-sa/3.0/"
+  }
+ },
+ {
+  "id": 53,
+  "n": [
+   "Drozd kvíčala",
+   "Fieldfare"
+  ],
+  "lat": "Turdus pilaris",
+  "h": [
+   "Šedá hlava a kostřec kontrastují s hnědým hřbetem a skvrnitou hrudí.",
+   "Grey head and rump, brown back and spotted breast."
+  ],
+  "winter": 923,
+  "url": "https://commons.wikimedia.org/wiki/File:Turdus_pilaris_EM1B9020_%2834450664312%29.jpg",
+  "by": "Bengt Nyman from Vaxholm, Sweden",
+  "lic": "CC BY 2.0",
+  "href": "https://creativecommons.org/licenses/by/2.0",
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Turdus_pilaris_no.JPG",
+   "by": "Arnstein Rønning",
+   "lic": "CC BY-SA 3.0",
+   "href": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": 54,
+  "n": [
+   "Krahujec obecný",
+   "Eurasian sparrowhawk"
+  ],
+  "lat": "Accipiter nisus",
+  "h": [
+   "Krátká zaoblená křídla a dlouhý pruhovaný ocas. Dospělí mají příčně pruhovanou hruď.",
+   "Short rounded wings and a long banded tail. Adults have fine horizontal bars across the chest."
+  ],
+  "winter": 757,
+  "url": "https://commons.wikimedia.org/wiki/File:%D0%AF%D1%81%D1%82%D1%80%D0%B5%D0%B1-%D0%BF%D0%B5%D1%80%D0%B5%D0%BF%D0%B5%D0%BB%D1%8F%D1%82%D0%BD%D0%B8%D0%BA_%28Accipiter_nisus,_m%29,_%D0%98%D0%B7%D0%BC%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D0%BF%D0%B0%D1%80%D0%BA.jpg",
+  "by": "Dion Art",
+  "lic": "CC BY-SA 4.0",
+  "href": "https://creativecommons.org/licenses/by-sa/4.0",
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Accipiter_nisus_Meneer_Zjeroen.jpg",
+   "by": "Meneer Zjeroen",
+   "lic": "CC BY 2.0",
+   "href": "https://creativecommons.org/licenses/by/2.0"
+  }
+ },
+ {
+  "id": 55,
+  "n": [
+   "Pěnkava jikavec",
+   "Brambling"
+  ],
+  "lat": "Fringilla montifringilla",
+  "h": [
+   "Oranžová hruď a ramena, bílé břicho. V letu vyniká bílý kostřec.",
+   "Orange breast and shoulders, white belly and a striking white rump in flight."
+  ],
+  "winter": 737,
+  "url": "https://commons.wikimedia.org/wiki/File:Pinson_du_nord.jpg",
+  "by": "Pierre Dalous",
+  "lic": "CC BY-SA 3.0",
+  "href": "https://creativecommons.org/licenses/by-sa/3.0",
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:BRAMBLING.jpg",
+   "by": "Rajkimar99",
+   "lic": "CC BY-SA 4.0",
+   "href": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": 56,
+  "n": [
+   "Strakapoud prostřední",
+   "Middle spotted woodpecker"
+  ],
+  "lat": "Dendrocoptes medius",
+  "h": [
+   "Červené temeno, světlá tvář bez černého proužku u zobáku a čárkované boky.",
+   "A red crown, pale face with no dark line reaching the bill and streaked sides."
+  ],
+  "winter": 577,
+  "url": "https://commons.wikimedia.org/wiki/File:%D0%A1%D1%80%D0%B5%D0%B4%D0%BD%D0%B8%D0%B9_%D0%BF%D1%91%D1%81%D1%82%D1%80%D1%8B%D0%B9_%D0%B4%D1%8F%D1%82%D0%B5%D0%BB_%28Dendrocoptes_medius%29,_%D0%91%D0%B8%D1%82%D1%86%D0%B5%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D0%BB%D0%B5%D1%81.jpg",
+  "by": "Dion Art",
+  "lic": "CC BY-SA 4.0",
+  "href": "https://creativecommons.org/licenses/by-sa/4.0",
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Woodpecker,_%D0%A1%D1%80%D0%B5%D0%B4%D0%BD%D0%B8%D0%B9_%D0%BF%D0%B5%D1%81%D1%82%D1%80%D1%8B%D0%B9_%D0%B4%D1%8F%D1%82%D0%B5%D0%BB._Russia.jpg",
+   "by": "Tatters ❀",
+   "lic": "CC BY-SA 2.0",
+   "href": "https://creativecommons.org/licenses/by-sa/2.0"
+  }
+ },
+ {
+  "id": 57,
+  "n": [
+   "Čížek lesní",
+   "Eurasian siskin"
+  ],
+  "lat": "Spinus spinus",
+  "h": [
+   "Drobný pták se žlutými pruhy v křídlech a čárkovanými boky. Samec má černou čepičku.",
+   "Small with yellow wing bars and streaked sides. The male has a black cap."
+  ],
+  "winter": 486,
+  "url": "https://commons.wikimedia.org/wiki/File:Eurasian_siskin_%28Spinus_spinus%29_male_Biebrzanski.jpg",
+  "by": "Charles J. Sharp",
+  "lic": "CC BY-SA 4.0",
+  "href": "https://creativecommons.org/licenses/by-sa/4.0",
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Eurasian_siskin_%28Spinus_spinus%29_female_Biebrzanski.jpg",
+   "by": "Charles J. Sharp",
+   "lic": "CC BY-SA 4.0",
+   "href": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": 58,
+  "n": [
+   "Krkavec velký",
+   "Common raven"
+  ],
+  "lat": "Corvus corax",
+  "h": [
+   "Mohutný zobák, rozčepýřené peří na hrdle a klínovitý ocas v letu.",
+   "Heavy bill, shaggy throat feathers and a wedge-shaped tail in flight."
+  ],
+  "winter": 450,
+  "url": "https://commons.wikimedia.org/wiki/File:Corvus_corax_clarionensis,_Point_Reyes_National_Seashore.jpg",
+  "by": "Frank Schulenburg",
+  "lic": "CC BY-SA 4.0",
+  "href": "https://creativecommons.org/licenses/by-sa/4.0",
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Corvus_corax_by_David_Hofmann.jpg",
+   "by": "David Hofmann",
+   "lic": "CC BY 2.0",
+   "href": "https://creativecommons.org/licenses/by/2.0"
+  }
+ },
+ {
+  "id": 59,
+  "n": [
+   "Šoupálek dlouhoprstý",
+   "Eurasian treecreeper"
+  ],
+  "lat": "Certhia familiaris",
+  "h": [
+   "Výrazné bílé obočí a světlé břicho. Zobák bývá kratší než u krátkoprstého. Pomůže hlas.",
+   "Bold white eyebrow and clean white belly. Usually a shorter bill than the short-toed treecreeper. Voice helps."
+  ],
+  "winter": 316,
+  "url": "https://commons.wikimedia.org/wiki/File:Eurasian_Treecreeper_-_Certhia_familiaris_%2854192274817%29.jpg",
+  "by": "caroline legg",
+  "lic": "CC BY 2.0",
+  "href": "https://creativecommons.org/licenses/by/2.0",
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Certhia_familiaris_1_%28Martin_Mecnarowski%29.jpg",
+   "by": "Martin Mecnarowski ( http://www.photomecan.eu/ )",
+   "lic": "CC BY-SA 3.0",
+   "href": "https://creativecommons.org/licenses/by-sa/3.0/"
+  }
+ },
+ {
+  "id": 60,
+  "n": [
+   "Strakapoud malý",
+   "Lesser spotted woodpecker"
+  ],
+  "lat": "Dryobates minor",
+  "h": [
+   "Drobný jako vrabec. Hřbet je černobíle příčně pruhovaný, pod ocasem chybí červená.",
+   "Sparrow-sized with a barred black-and-white back and no red under the tail."
+  ],
+  "winter": 261,
+  "url": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D0%BB%D1%8B%D0%B9_%D0%BF%D1%91%D1%81%D1%82%D1%80%D1%8B%D0%B9_%D0%B4%D1%8F%D1%82%D0%B5%D0%BB_%D0%BD%D0%B0_%D1%80%D0%B5%D0%BF%D0%B5%D0%B9%D0%BD%D0%B8%D0%BA%D0%B5_%28Dendrocopos_minor,_fem%29,_%D0%9A%D1%80%D1%8B%D0%BB%D0%B0%D1%82%D1%81%D0%BA%D0%B8%D0%B5_%D1%85%D0%BE%D0%BB%D0%BC%D1%8B.jpg",
+  "by": "Dion Art",
+  "lic": "CC BY-SA 4.0",
+  "href": "https://creativecommons.org/licenses/by-sa/4.0",
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Dryobates_minor_449034396.jpg",
+   "by": "fishhead",
+   "lic": "CC0",
+   "href": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  }
+ },
+ {
+  "id": 61,
+  "n": [
+   "Králíček obecný",
+   "Goldcrest"
+  ],
+  "lat": "Regulus regulus",
+  "h": [
+   "Drobné olivové tělo, tmavé oko a žlutý až oranžový proužek mezi černými linkami na temeni.",
+   "Tiny olive bird with a dark eye and a yellow or orange crown stripe bordered by black."
+  ],
+  "winter": 213,
+  "url": "https://commons.wikimedia.org/wiki/File:Goldcrest_1.jpg",
+  "by": "Francis C. Franklin",
+  "lic": "CC BY-SA 3.0",
+  "href": "https://creativecommons.org/licenses/by-sa/3.0",
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Regulus_regulus_-Auderghem,_Brussels_-head-8.jpg",
+   "by": "Frank Vassen from Brussels, Belgium",
+   "lic": "CC BY 2.0",
+   "href": "https://creativecommons.org/licenses/by/2.0"
+  }
+ },
+ {
+  "id": 62,
+  "n": [
+   "Volavka bílá",
+   "Great egret"
+  ],
+  "lat": "Ardea alba",
+  "h": [
+   "Bílé peří, dlouhý štíhlý krk a tmavé nohy. V zimě má žlutý zobák.",
+   "White plumage, a long slender neck and dark legs. The bill is yellow in winter."
+  ],
+  "winter": 169,
+  "url": "https://commons.wikimedia.org/wiki/File:GreatEgretNonbreeding.jpg",
+  "by": "Polinova",
+  "lic": "CC BY-SA 4.0",
+  "href": "https://creativecommons.org/licenses/by-sa/4.0",
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Great_Egret_Breeding_Kabini_Nagarhole_Apr22_D72_23613.jpg",
+   "by": "Timothy A. Gonsalves",
+   "lic": "CC BY-SA 4.0",
+   "href": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": 63,
+  "n": [
+   "Sýkora lužní",
+   "Willow tit"
+  ],
+  "lat": "Poecile montanus",
+  "h": [
+   "Matná černá čepička a často světlé pole na křídle. Od babky ji spolehlivěji odliší hlas.",
+   "Dull black cap and often a pale wing panel. Voice is a better guide than plumage when separating it from a marsh tit."
+  ],
+  "winter": 165,
+  "url": "https://commons.wikimedia.org/wiki/File:Poecile_montanus_kleinschmidti.jpg",
+  "by": "Francis C. Franklin",
+  "lic": "CC BY-SA 3.0",
+  "href": "https://creativecommons.org/licenses/by-sa/3.0",
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Poecile_montanus_kleinschmidti_2.jpg",
+   "by": "Francis C. Franklin",
+   "lic": "CC BY-SA 3.0",
+   "href": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": 64,
+  "n": [
+   "Vrána černá",
+   "Carrion crow"
+  ],
+  "lat": "Corvus corone",
+  "h": [
+   "Celá černá včetně kořene zobáku. Hrdlo je hladší a zobák slabší než u krkavce.",
+   "All black right to the bill base, with a smoother throat and lighter bill than a raven."
+  ],
+  "winter": 138,
+  "url": "https://commons.wikimedia.org/wiki/File:Carrion_crow_2022_04_05_05_02.jpg",
+  "by": "Alexis Lours",
+  "lic": "CC BY 4.0",
+  "href": "https://creativecommons.org/licenses/by/4.0",
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Carrion_crow_in_flight.jpg",
+   "by": "Jonathanwaller",
+   "lic": "CC BY-SA 3.0",
+   "href": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": 65,
+  "n": [
+   "Datel černý",
+   "Black woodpecker"
+  ],
+  "lat": "Dryocopus martius",
+  "h": [
+   "Černé tělo, světlé oko a dlouhý světlý zobák. Červené temeno samce má samice jen vzadu.",
+   "Black body, pale eye and long pale bill. The male has a red crown, the female a red nape."
+  ],
+  "winter": 134,
+  "url": "https://commons.wikimedia.org/wiki/File:%D0%96%D0%B5%D0%BB%D0%BD%D0%B0_%28Dryocopus_martius,_fem%29,_%C2%AB%D0%93%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D1%8F_%D1%88%D1%83%D0%BC%D0%B0%D1%88%D0%B5%D1%88%D0%B0%D1%8F%C2%BB.jpg",
+  "by": "Dion Art",
+  "lic": "CC BY-SA 4.0",
+  "href": "https://creativecommons.org/licenses/by-sa/4.0",
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Peto_negro_%28cropped%29.jpg",
+   "by": "Bene Riobó",
+   "lic": "CC BY-SA 4.0",
+   "href": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": 66,
+  "n": [
+   "Šoupálek krátkoprstý",
+   "Short-toed treecreeper"
+  ],
+  "lat": "Certhia brachydactyla",
+  "h": [
+   "Hnědavé boky a obvykle delší zahnutý zobák. Od dlouhoprstého ho nejlépe odliší hlas.",
+   "Buff flanks and typically a longer curved bill. Voice is the best clue to separate it from the Eurasian treecreeper."
+  ],
+  "winter": 130,
+  "url": "https://commons.wikimedia.org/wiki/File:Short-toed_treecreeper_%28Certhia_brachydactyla_brachydactyla%29.jpg",
+  "by": "Charles J. Sharp",
+  "lic": "CC BY-SA 4.0",
+  "href": "https://creativecommons.org/licenses/by-sa/4.0",
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Short-toed_Treecreeper_%28Certhia_brachydactyla%29cropped.jpg",
+   "by": "derivative work: Jimfbleak ( talk ) Short-toed_Treecreeper_(Certhia_brachydactyla).jpg : א (Aleph)",
+   "lic": "CC BY-SA 2.5",
+   "href": "https://creativecommons.org/licenses/by-sa/2.5"
+  }
+ },
+ {
+  "id": 67,
+  "n": [
+   "Pěvuška modrá",
+   "Dunnock"
+  ],
+  "lat": "Prunella modularis",
+  "h": [
+   "Šedá hruď a hlava, hnědý čárkovaný hřbet. Na rozdíl od vrabců má tenký zobák.",
+   "Grey breast and head, brown streaked back and a much finer bill than a sparrow."
+  ],
+  "winter": 117,
+  "url": "https://commons.wikimedia.org/wiki/File:Dunnock_%28Prunella_modularis%29_3.jpg",
+  "by": "Charles J. Sharp",
+  "lic": "CC BY-SA 4.0",
+  "href": "https://creativecommons.org/licenses/by-sa/4.0",
+  "alt": {
+   "url": "https://commons.wikimedia.org/wiki/File:Dunnock_%28Prunella_modularis_occidentalis%29.jpg",
+   "by": "Charles J. Sharp",
+   "lic": "CC BY-SA 4.0",
+   "href": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
  }
 ];

@@ -26,139 +26,358 @@ const paths={
 };
 const $=q=>document.querySelector(q), main=$('main');
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[k]+'"/></svg>';
-let db={lang:0,photo:0,stats:{},done:[],tests:[]},persist=true;
-try{Object.assign(db,JSON.parse(localStorage.getItem('ptaci:v1')))}catch{persist=false}
-function save(){try{localStorage.setItem('ptaci:v1',JSON.stringify(db))}catch{persist=false}}
+
+lessons.push(
+ ['Zimní hosté','Winter visitors',55,'Porovnej zobáky pěnkavovitých a skvrny na hrudi kvíčaly.','Compare finch bills and the spotted breast of the fieldfare.'],
+ ['Mezi jehličím','Among the conifers',52,'Všímej si čepiček, chocholek a tenkých zobáků.','Look closely at caps, crests and slender bills.'],
+ ['Na kůře','On the bark',65,'Sleduj vzor na hřbetě a délku zobáku.','Check back patterns and bill length.'],
+ ['Zimní krajina','Winter landscapes',54,'Porovnej siluety velkých ptáků a tvar ocasu.','Compare the silhouettes and tails of larger birds.'])
+const groups=lessons.slice(0,10).map((_,k)=>birds.slice(5*k,5*k+5).map(b=>b.id))
+groups.push([50,55,57,53,67],[51,63,52,61],[56,60,65,59,66],[54,58,64,62])
+const group=k=>groups[k], unit=i=>groups.findIndex(g=>g.includes(i))
+const winter=birds.filter(b=>b.winter).sort((a,b)=>b.winter-a.winter).map(b=>b.id)
+const key='ptaci:v2', sessionKey='ptaci:round'
+let persist=true,db={lang:0,photo:0,stats:{},done:[],tests:[],records:[],seen:[]}
+function refresh(){
+ try{
+  let saved=localStorage.getItem(key)||localStorage.getItem('ptaci:v1')
+  if(saved&&persist)Object.assign(db,JSON.parse(saved))
+ }catch{persist=false}
+}
+function save(){try{if(persist)localStorage.setItem(key,JSON.stringify(db))}catch{persist=false}}
+refresh()
+let ready=false, busy=false, unlock=0, run=null, queryMode='all',clue=false,recall=false,opened=false
 let tab=0,page='home',lesson=0,detail=0,query='',scope=-1,num=10,deck=[],index=0,results=[],picked=null,options=[],atlasY=0;
 const t=(a,b)=>db.lang?b:a, nameOf=i=>birds[i].n[db.lang], title=i=>lessons[i][db.lang];
 const stats=i=>db.stats[i]||{wins:0,step:0,due:0,misses:0};
-const ids=birds.map(b=>b.id), group=i=>ids.slice(i*5,i*5+5), known=i=>stats(i).wins>0;
+const ids=birds.map(b=>b.id),known=i=>stats(i).wins>0
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const pad=n=>String(n).padStart(2,'0');
 const label=i=>t('Lekce ','Lesson ')+pad(i+1);
 const btn=(a,txt,c='',extra='')=>'<button data-a="'+a+'" class="'+c+'" '+extra+'>'+txt+'</button>';
 const primary=(a,v)=>btn(a,v+icon('arrow'),'primary');
 const toggle=()=>'<div class="switch">'+[t('Kresby','Sketches'),t('Fotky','Photos')].map((x,i)=>btn('mode:'+i,icon(i?'camera':'pen')+x,'','aria-pressed="'+(db.photo===i)+'"')).join('')+'</div>';
-function art(i,photo=db.photo){
- return photo?'<img class="photo" src="assets/'+i+'.jpg" alt="">':'<span class="sketch" style="background-image:url(assets/art'+Math.floor(i/9)+'.webp);background-position:'+i%3*50+'% '+Math.floor(i%9/3)*50+'%"></span>';
+
+function file(i,photo,alt=false,thumb=false){
+ return 'assets/'+(photo?(thumb?'t'+i+'.webp':(alt?'q':'')+i+'.jpg'):'art'+(i<50?Math.floor(i/9):6+Math.floor((i-50)/9))+'.webp')
+}
+function art(i,photo=db.photo,alt=false,thumb=false){
+ let j=i<50?i:i-50,src=file(i,photo,alt,thumb)
+ return photo?'<img class="photo" '+(thumb?'loading="lazy" ':'')+'src="'+src+'" alt="">':'<span class="sketch" style="background-image:url('+src+');background-position:'+j%3*50+'% '+Math.floor(j%9/3)*50+'%"></span>'
 }
 function render(reset=true){
  document.documentElement.lang=t('cs','en');
  document.title=t('Ptáci Česka','Birds of Czechia')+' · Ptáci';
  const nav=[t('Učení','Learn'),t('Procvičování','Practice'),t('Otestuj se','Test yourself'),t('Atlas','Atlas')];
  $('#head').innerHTML='<div class="wrap bar">'+btn('nav:0','<img src="assets/bird.svg" alt="">Ptáci','brand')+'<nav>'+nav.map((v,i)=>btn('nav:'+i,icon(['learn','practice','test','atlas'][i])+v,i===tab?'active':'')).join('')+'</nav><div class="lang">'+['CS','EN'].map((l,i)=>btn('lang:'+i,l,'','aria-pressed="'+(db.lang===i)+'"')).join('')+'</div></div>';
- main.innerHTML=({home,atlas,profile,setup,study,quiz,score,credits})[page]();
+ ready=false;main.innerHTML=({home,atlas,profile,setup,study,quiz,score,credits})[page]();
  $('footer').innerHTML='<span>'+ (persist?t('Pokrok se ukládá v tomto prohlížeči.','Progress is saved in this browser.'):t('Ukládání není dostupné.','Storage is unavailable.'))+'</span>'+btn('sources',t('Zdroje a licence','Sources & credits'));
- if(reset)window.scrollTo(0,0);
+ if(page==='atlas')$('input').value=query
+ const h=$('main h1')
+ if(h){h.tabIndex=-1;if(reset)h.focus({preventScroll:true})}
+ if(reset)window.scrollTo(0,0)
+ if(page==='quiz'&&picked===null)loadPrompt()
+ if(page==='quiz'&&picked!==null)$('.feedback').focus({preventScroll:true})
+ if(page!=='quiz'&&page!=='study'&&page!=='credits'&&pending()){
+  let r=pending(),where=[label(r.lesson),nav[1],nav[2]][r.tab]
+  main.insertAdjacentHTML('afterbegin','<div class="resume">'+btn('resume',icon('arrow')+t('Pokračovat','Resume')+' · '+where+' · '+(r.index+1)+'/'+r.deck.length)+btn('discard',t('Ukončit','End'))+'</div>')
+ }
+
 }
 function home(){
  let k=lessons.findIndex((_,i)=>!db.done.includes(i)),done=k<0;
  if(done)k=0;
- return '<section class="hero"><div><div class="eyebrow">'+(done?t('Všechny lekce dokončeny','All lessons complete'):label(k)+' / 10')+'</div><h1>'+(done?t('Ptáci Česka','Birds of Czechia'):title(k))+'</h1><p>'+(done?t('Zkus poznat ptáky ze všech deseti lekcí.','Try identifying birds from all ten lessons.'):lessons[k][3+db.lang])+'</p><div class="flex">'+primary(done?'nav:2':'study:'+k,done?t('Otestuj se','Test yourself'):t('Začít lekci','Start lesson'))+(done?'':'<span class="time">'+icon('clock')+' 3 min</span>')+'</div></div></section>'+
- '<div class="section"><h2>'+t('Všechny lekce','All lessons')+'</h2>'+toggle()+'</div><div class="grid">'+
- lessons.map((l,i)=>{let count=group(i).filter(known).length;return btn('study:'+i,'<span class="thumb">'+art(l[2])+'</span><span class="info"><span class="eyebrow">'+label(i)+'</span><strong>'+title(i)+'</strong><span class="progress"><meter min="0" max="5" value="'+count+'"></meter>'+count+' / 5</span></span>'+(db.done.includes(i)?icon('tick'):icon('arrow')),'lesson')}).join('')+'</div>';
+ return '<section class="hero'+(k||db.photo?' dynamic':'')+'">'+(k||db.photo?'<aside>'+art(lessons[k][2])+'</aside>':'')+'<div><div class="eyebrow">'+(done?t('Všechny lekce dokončeny','All lessons complete'):label(k)+' / 14')+'</div><h1>'+(done?t('Ptáci Česka','Birds of Czechia'):title(k))+'</h1><p>'+(done?t('Zkus poznat ptáky ze všech lekcí.','Try identifying birds from all lessons.'):lessons[k][3+db.lang])+'</p><div class="flex">'+primary(done?'nav:2':'study:'+k,done?t('Otestuj se','Test yourself'):t('Začít lekci','Start lesson'))+(done?'':'<span class="time">'+icon('clock')+' 3 min</span>')+'</div></div></section>'+
+ '<div class="section"><h2>'+t('Všechny lekce','All lessons')+'</h2>'+toggle()+'</div><div class="summary">'+t('Poznáno alespoň jednou','Recognised at least once')+' · '+ids.filter(known).length+'/68 &nbsp; · &nbsp; '+t('Zapamatováno po týdnu','Recalled after a week')+' · '+ids.filter(i=>stats(i).step>=4).length+' &nbsp; · &nbsp; '+t('Dokončené lekce','Lessons complete')+' '+db.done.length+'/14</div><div class="grid">'+
+ lessons.map((l,i)=>{let count=group(i).filter(known).length;return btn('study:'+i,'<span class="thumb">'+art(l[2],db.photo,false,true)+'</span><span class="info"><span class="eyebrow">'+label(i)+'</span><strong>'+title(i)+'</strong><span class="progress"><meter min="0" max="'+group(i).length+'" value="'+count+'"></meter>'+count+' / '+group(i).length+'</span></span>'+(db.done.includes(i)?icon('tick'):icon('arrow')),'lesson')}).join('')+'</div>';
 }
 const clean=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 function matches(){
  let list=birds.filter(b=>clean(b.n.join(' ')+b.lat).includes(clean(query.trim()))).sort((a,b)=>a.n[db.lang].localeCompare(b.n[db.lang],t('cs','en')));
- return list.map(b=>btn('profile:'+b.id,'<span class="specimen">'+art(b.id)+'</span><b>'+nameOf(b.id)+'</b><i>'+b.lat+'</i>','species')).join('')||t('Žádný výsledek','No matches');
+ if(queryMode==='winter')list=winter.map(i=>birds[i]).filter(b=>list.includes(b))
+ if(queryMode==='seen')list=list.filter(b=>studied().includes(b.id))
+ return list.map(b=>btn('profile:'+b.id,'<span class="specimen">'+art(b.id,db.photo,false,true)+'</span><b>'+(queryMode==='winter'?(winter.indexOf(b.id)+1)+'. ':'')+nameOf(b.id)+'</b><i>'+b.lat+'</i>','species')).join('')||t('Žádný výsledek','No matches');
 }
 function atlas(){
- return '<div class="section"><h2>'+t('Atlas ptáků','Bird atlas')+' · 50</h2>'+toggle()+'</div><label class="search">'+icon('search')+'<input type="search" placeholder="'+t('Český, anglický nebo latinský název','Czech, English or scientific name')+'"></label><div class="catalog">'+matches()+'</div>';
+ return '<div class="section"><h1>'+t('Atlas ptáků','Bird atlas')+' · 68</h1>'+toggle()+'</div><div class="flex filters">'+['all','seen','winter'].map((m,j)=>btn('filter:'+m,[t('Vše','All'),t('Probrané','Studied'),winterLabel()][j],queryMode===m?'primary':'secondary')).join('')+'</div>'+(queryMode==='winter'?survey():'')+'<label class="search">'+icon('search')+'<input type="search" placeholder="'+t('Český, anglický nebo latinský název','Czech, English or scientific name')+'"></label><div class="catalog">'+matches()+'</div>';
 }
-function credit(i){
- let b=birds[i];return '<small><a target="_blank" rel="noopener" href="'+b.url+'">'+nameOf(i)+'</a> · '+b.by+' · <a target="_blank" rel="noopener" href="'+b.href+'">'+b.lic+'</a></small>';
+function credit(i,alt=false){
+ let b=alt?birds[i].alt:birds[i];return '<small><a target="_blank" rel="noopener" href="'+b.url+'">'+nameOf(i)+(alt?' II':' I')+'</a> · '+b.by+' · <a target="_blank" rel="noopener" href="'+b.href+'">'+b.lic+'</a></small>';
 }
 function credits(){
- return '<div class="panel">'+btn('nav:'+tab,icon('back')+t('Zpět','Back'))+'<h2>'+t('Zdroje a licence','Sources & credits')+'</h2><p>'+t('Výběr 50 běžných druhů z různých prostředí v Česku. Kresby vznikly s pomocí AI a některé detaily jsou zjednodušené. Fotografie pocházejí z Wikimedia Commons.','A selection of 50 common birds from habitats across Czechia. The AI-assisted sketches simplify some details. Photographs are from Wikimedia Commons.')+'</p><p><a href="https://ptacihodinka.birdlife.cz/vysledky/" target="_blank" rel="noopener">ČSO · Ptačí hodinka</a> · <a href="assets/fraunces.txt">Fraunces</a> · <a href="assets/dmsans.txt">DM Sans</a></p>'+ids.map(credit).join('')+'</div>'
+ return '<div class="panel">'+btn('back',icon('back')+t('Zpět','Back'))+'<h1>'+t('Zdroje a licence','Sources & credits')+'</h1><p>'+t('Výběr 68 běžných druhů z různých prostředí v Česku. Kresby vznikly s pomocí AI a některé detaily jsou zjednodušené. Fotografie pocházejí z Wikimedia Commons.','A selection of 68 common birds from habitats across Czechia. The AI-assisted sketches simplify some details. Photographs are from Wikimedia Commons.')+'</p><p><a href="https://ptacihodinka.birdlife.cz/vysledky/" target="_blank" rel="noopener">ČSO · Ptačí hodinka</a> · <a href="assets/fraunces.txt">Fraunces</a> · <a href="assets/dmsans.txt">DM Sans</a></p>'+survey()+ids.map(i=>credit(i)+credit(i,true)).join('')+'</div>'
 }
 function heading(back,text){
- return '<div class="section compact">'+btn(back,icon('back')+text)+toggle()+'</div>';
+ return '<div class="section compact">'+btn(back,icon('back')+text,'','aria-label="'+(active()?t('Pozastavit','Pause'):t('Zpět','Back'))+' · '+text+'"')+toggle()+'</div>';
 }
 function card(i,cta){
- return '<article class="panel split"><div class="frame">'+art(i)+'</div><div><span class="eyebrow">'+title(Math.floor(i/5))+'</span><h2>'+nameOf(i)+'</h2><div class="muted">'+birds[i].n[1-db.lang]+' · <i>'+birds[i].lat+'</i></div><p>'+birds[i].h[db.lang]+'</p>'+cta+'</div></article>'+(db.photo?credit(i):'');
+ return '<article class="panel split"><div class="frame">'+art(i)+'</div><div><span class="eyebrow">'+title(unit(i))+'</span><h1>'+nameOf(i)+'</h1><div class="muted">'+birds[i].n[1-db.lang]+' · <i>'+birds[i].lat+'</i></div><p>'+birds[i].h[db.lang]+'</p>'+(birds[i].winter?'<div class="summary">'+winterLabel()+' · #'+(winter.indexOf(i)+1)+' · '+(100*birds[i].winter/27546).toFixed(1)+'%</div>':'')+cta+'</div></article>'+(db.photo?credit(i):'')+lookalikes(i);
+}
+function lookalikes(i){
+ const peers=[...new Set(similar.filter(g=>g.includes(i)).flat())].filter(n=>n!==i)
+ return peers.map(n=>'<details><summary>'+t('Porovnat s druhem','Compare with')+' · '+nameOf(n)+'</summary>'+compare({i,n,mode:db.photo})+'</details>').join('')
+
 }
 function profile(){
- return heading('atlas','Atlas')+card(detail,primary('study:'+Math.floor(detail/5),t('Přejít na lekci','Open lesson')));
+ return heading('atlas','Atlas')+card(detail,primary('open:'+detail,t('Přejít na lekci','Open lesson')));
 }
 function study(){
- return heading('nav:0',label(lesson)+' · '+(index+1)+'/5')+card(lesson*5+index,'<div class="flex">'+(index?btn('prev',icon('back'),'secondary','aria-label="'+t('Zpět','Previous')+'"'):'')+primary('next',index===4?t('Začít kvíz','Start quiz'):t('Další pták','Next bird'))+'</div>');
+ return heading('nav:0',label(lesson)+' · '+(index+1)+'/'+deck.length)+card(deck[index],'<div class="flex">'+(index?btn('prev',icon('back'),'secondary','aria-label="'+t('Zpět','Previous')+'"'):'')+primary('next',index===deck.length-1?t('Začít kvíz','Start quiz'):t('Další pták','Next bird'))+'</div>');
 }
 function due(){return ids.filter(i=>db.stats[i]&&stats(i).due<=Date.now())}
+const winterLabel=()=>t('Zimní padesátka','Winter top 50')
+const survey=()=>`<p class="survey">${t('Podle podílu z 27 546 sčítání v Česku, kde byl druh hlášen. Jen jednotlivě určené druhy.','Ranked by share of 27,546 Czech counts reporting each species. Individually identified species only.')} <a href="https://ptacihodinka.birdlife.cz/vysledky-tabulka/?seasonYear=2026" target="_blank" rel="noopener">ČSO · Ptačí hodinka · 01/2026</a></p>`
+const studied=()=>ids.filter(i=>db.stats[i]||db.seen.includes(i))
+const allLabel=()=>t('Všech 68 druhů','All 68 species')
+const scopeName=k=>k===-2?winterLabel():k===-1?allLabel():k===-3?t('Původních 50','Original 50'):title(k)
+const pool=()=>scope===-1?ids:scope===-2?winter:scope===-3?ids.slice(0,50):group(scope)
+const modeName=m=>[t('Kresby','Sketches'),t('Fotky','Photos'),t('Popisy','Clues')][m]
+const count=rows=>rows.filter(r=>r.ok).length+' / '+rows.filter(r=>!r.skip).length
+const date=x=>new Date(x).toLocaleString(t('cs-CZ','en-GB'),{dateStyle:'short',timeStyle:'short'})
 function setup(){
- let test=tab===2;
- return '<div class="panel setup"><div class="setupArt">'+art(test?38:9)+'</div><div><h2>'+ (test?t('Otestuj se','Test yourself'):t('Procvičování','Practice'))+'</h2><p>'+(test?t('Bez nápovědy. Výsledek a chyby uvidíš až na konci.','No hints. See your score and review mistakes at the end.'):t('Přednost mají druhy, které se ti pletou nebo jsou na řadě k opakování.','Birds you missed or are due to review come first.'))+'</p>'+toggle()+
- (test?'<label>'+t('Výběr druhů','Birds')+'<select id="scope"><option value="-1">'+t('Všech 50 druhů','All 50 species')+'</option>'+lessons.map((_,i)=>'<option value="'+i+'" '+(scope===i?'selected':'')+'>'+title(i)+'</option>').join('')+'</select></label><div class="length">'+(scope<0?[5,10,20,50]:[5]).map(n=>btn('num:'+n,n,'','aria-pressed="'+(n===(scope<0?num:5))+'"')).join('')+' '+t('otázek','questions')+'</div>':'<p>'+t('K opakování','Due for review')+' · '+due().length+' / 50</p>')+
- primary('start',test?t('Spustit test','Start test'):t('Procvičit 10 druhů','Practise 10 birds'))+
- (test&&db.tests.length?'<p>'+t('Poslední test','Last test')+' · '+db.tests.at(-1)+'</p>':'')+'</div></div>';
+ const test=tab===2,available=studied(),n=Math.min(10,available.length)
+ const next=Math.min(...available.map(i=>stats(i).due).filter(x=>x>Date.now()))
+ const history=db.records.filter(r=>r.tab===2)
+ const last=history.length?count(history[0].rows):db.tests.at(-1)
+ return `<div class="panel setup"><div class="setupArt">${art(test?38:9)}</div><div>
+ <h1>${test?t('Otestuj se','Test yourself'):t('Procvičování','Practice')}</h1>
+ <p>${test?t('Výsledky uvidíš až na konci.','Feedback comes at the end.'):t('Nejdřív chyby a naplánované opakování, pak další probrané druhy.','Mistakes and due reviews first, then other birds you’ve studied.')}</p>
+ ${toggle()}
+ <div class="choices"><label><input id="clue" type="checkbox" ${clue?'checked':''}>${t('Určovat podle popisu','Identify by written clues')}</label>
+ <label><input id="recall" type="checkbox" ${recall?'checked':''}>${t('Nejdřív skrýt možnosti','Hide choices until requested')}</label></div>
+ ${test?`<label>${t('Výběr druhů','Birds')}<select id="scope">${[-1,-2,-3,...lessons.keys()].map(k=>`<option value="${k}" ${scope===k?'selected':''}>${scopeName(k)}</option>`).join('')}</select></label>
+ ${scope<0?`<div class="length">${[...new Set([5,10,20,50,pool().length])].map(k=>btn('num:'+k,k,'','aria-pressed="'+(k===num)+'"')).join('')}</div>`:''}
+ ${primary('start',t('Spustit test','Start test')+' · '+(scope<0?num:pool().length))}
+ ${last?`<p>${t('Poslední test','Last test')} · ${last}</p>`:''}`:
+ `<p>${t('K opakování','Due for review')} · ${due().length} / ${available.length}
+ ${isFinite(next)?'<br>'+t('Další opakování','Next review')+' · '+date(next):''}</p>
+ ${n?primary('start',t('Procvičit probrané','Practise studied birds')+' · '+n):primary('study:0',t('Začít první lekci','Start first lesson'))}
+ <br>${btn('explore',t('Náhodných 10 ze všech 68','Explore 10 of all 68'),'secondary')}`}
+ </div></div>
+ ${test&&(history.length||db.tests.length)?`<section class="panel history"><h2>${t('Historie testů','Test history')}</h2>
+ ${history.map(r=>btn('history:'+r.id,`<span>${scopeName(r.scope)} · ${date(r.at)}<br>${breakdown(r.rows)}</span><b>${count(r.rows)}</b>`)).join('')}
+ ${db.tests.length?`<p>${t('Starší výsledky','Legacy scores')} · ${db.tests.slice().reverse().join(' · ')}</p>`:''}</section>`:''}`
 }
+const similar=[[0,1,49,51,63,52],[4,5,67],[6,55],[7,8,57,50],[3,45,53],[10,59,66],[11,56,60,65],[16,18,17,58,64],[20,21,22],[25,26,27],[28,29,54],[32,33],[35,36,62],[6,9,44],[46,47,48,61],[23,43,2]]
 function practice(){
- const priority=i=>!db.stats[i]?1:stats(i).due<=Date.now()?2+(stats(i).step===0?1:0):0;
- return shuffle(ids).sort((a,b)=>priority(b)-priority(a)).slice(0,10);
+ const priority=i=>!db.stats[i]?1:stats(i).due<=Date.now()?stats(i).step===0?3:2:0
+ return shuffle(studied()).sort((a,b)=>priority(b)-priority(a)).slice(0,10)
 }
-function begin(a){deck=a;index=0;results=[];page='quiz';question()}
+const active=()=>page==='quiz'||page==='study'
+let memory=null
+function pending(){
+ try{return JSON.parse(sessionStorage.getItem(sessionKey))||memory}catch{return memory}
+}
+function checkpoint(){
+ memory=active()?{tab,page,lesson,index,deck,options,picked,results,run,scope,clue,recall,opened,photo:db.photo}:null
+ try{if(memory)sessionStorage.setItem(sessionKey,JSON.stringify(memory));else sessionStorage.removeItem(sessionKey)}catch{persist=false}
+}
+function resume(){
+ let r=pending();if(!r)return
+ ;({tab,page,lesson,index,deck,options,picked,results,run,scope,clue,recall,opened}=r)
+ db.photo=r.photo
+}
+function replacePending(){
+ if(!pending())return true
+ if(!confirm(t('Ukončit rozpracované kolo?','End the unfinished session?')))return false
+ memory=null;try{sessionStorage.removeItem(sessionKey)}catch{}
+ return true
+}
+function learn(k,first){
+ tab=0;lesson=k;index=0;page='study';deck=[...group(k)]
+ if(first!=null)deck=deck.slice(deck.indexOf(first)).concat(deck.slice(0,deck.indexOf(first)))
+ results=[];run=null;clue=false;recall=false;seen()
+}
+function seen(){if(!db.seen.includes(deck[index]))db.seen.push(deck[index]);save()}
+function begin(a,retry=false){
+ deck=a;index=0;results=[];page='quiz'
+ if(!retry)run={id:Date.now()+'-'+Math.random().toString(36).slice(2),tab,lesson,scope,at:Date.now(),rows:[],fixed:[],retry:false}
+ else run.retry=true
+ question()
+}
 function question(){
- picked=null;
- const i=deck[index], similar=[[0,1,49],[4,5],[16,17,18,19,3],[20,21,22],[25,26,27],[32,33],[35,36],[6,9,44],[28,29],[46,47,48],[23,43,2]].find(a=>a.includes(i))||[];
- const pool=tab===0||tab===2&&scope>=0?group(Math.floor(i/5)):Array.from(new Set([...shuffle(similar),...shuffle(group(Math.floor(i/5))).slice(0,2),...shuffle(ids)]));
- options=shuffle([i,...(tab===0||tab===2&&scope>=0?shuffle(pool):pool).filter(n=>n!==i).slice(0,3)]);
+ picked=null;opened=!recall
+ const i=deck[index],near=similar.filter(g=>g.includes(i)).flat()
+ const source=tab===0?studied():tab===2&&scope!==-1?pool():ids
+ const first=shuffle(near.filter(n=>source.includes(n)||tab===0&&studied().includes(n)))
+ const choices=[...new Set([...first,...shuffle(source),...shuffle(ids)])].filter(n=>n!==i)
+ options=shuffle([i,...choices.slice(0,3)])
+ run.alt=tab===2?!stats(i).alternate:!!stats(i).alternate&&Math.random()<.5
 }
+const clueText=i=>birds[i].h[db.lang].split('. ')[0].replace(/\.$/,'')+'.'
 function quiz(){
- let i=deck[index],answered=picked!==null,yes=i===picked;
- return '<div class="round">'+heading('nav:'+tab,(index+1)+' / '+deck.length)+'<div class="track"><div style="width:'+100*(index+1)/deck.length+'%"></div></div><h2>'+t('Který je to pták?','Which bird is this?')+'</h2><div class="frame">'+art(i)+'</div><div class="answers">'+options.map((n,j)=>btn('pick:'+n,'<span>'+ (answered&&n===i?icon('tick'):n===picked?icon('x'):j+1)+'</span>'+nameOf(n),answered&&n===i?'right':n===picked?'wrong':'',answered?'disabled':'')).join('')+'</div>'+
- (answered?'<div class="feedback" aria-live="polite"><div><b>'+(yes?t('Správně!','Correct!'):t('Správná odpověď','Correct answer')+' · '+nameOf(i))+'</b> '+birds[i].h[db.lang]+'</div>'+primary('advance',index===deck.length-1?t('Výsledek','Results'):t('Dál','Next'))+'</div>':'')+'</div>';
+ const i=deck[index],answered=picked!==null,r=results.at(-1),m=answered?r.mode:clue?2:db.photo
+ const prompt=m===2?'<p>'+clueText(i)+'</p>':art(i,m,answered?r.alt:run.alt)
+ const visible=answered||opened
+ return `<div class="round">${heading('nav:'+tab,(index+1)+' / '+deck.length)}
+ <div class="track"><div style="width:${100*(index+1)/deck.length}%"></div></div>
+ <h1>${t('Který je to pták?','Which bird is this?')}<span class="sr"> ${index+1} / ${deck.length}</span></h1>
+ <div class="frame" id="prompt">${prompt}</div>
+ ${visible?`<div class="answers">${options.map((n,j)=>btn('pick:'+n,'<span>'+(answered&&n===i?icon('tick'):answered&&n===picked?icon('x'):j+1)+'</span>'+nameOf(n),answered&&n===i?'right':n===picked?'wrong':'','disabled')).join('')}</div>`:btn('show',t('Ukázat možnosti','Show choices'),'secondary reveal','disabled')}
+ ${answered?`<div class="feedback" tabindex="-1" role="status"><b>${r.ok?t('Správně!','Correct!'):t('Správná odpověď','Correct answer')+' · '+nameOf(i)}</b>${primary('advance',index===deck.length-1?t('Výsledek','Results'):t('Dál','Next'))}</div>
+ ${r.ok?birds[i].h[db.lang]:compare(r)}`:
+ `<div class="tools">${btn('pick:-1',t('Nevím','I don’t know'),'unsure','disabled') +btn('describe',clue?t('Obrázek','Image'):t('Popis','Written clue'))}</div>`}</div>`
 }
-function answer(n){
- if(picked!==null||!options.includes(n))return;
- let i=deck[index],s=stats(i),ok=n===i;
- picked=n;results.push({i,n,ok});
- if(ok){s.wins++;s.step=Math.min(s.step+1,6)}else{s.misses++;s.step=0}
- s.due=Date.now()+[0,1,3,7,14,30,60][s.step]*86400000;
- db.stats[i]=s;save();
- if(tab===2)advance();
+function loadPrompt(){
+ const el=$('#prompt'),i=deck[index]
+ const img=new Image()
+ let failed=false
+ function fail(){
+  if(!el.isConnected||failed)return
+  failed=true
+  el.innerHTML=`<div role="alert">${t('Obrázek nelze načíst.','Image unavailable.')}<div class="flex">${btn('reload',t('Zkusit znovu','Retry'),'secondary')+btn('skip',t('Přeskočit','Skip'),'secondary')}</div></div>`
+ }
+ function enable(){
+  if(!el.isConnected||failed)return
+  const delay=unlock-performance.now()
+  if(delay>0){setTimeout(enable,delay+1);return}
+  ready=true
+  main.querySelectorAll('.answers button,.unsure,.reveal').forEach(b=>b.disabled=false)
+ }
+ if(clue)return enable()
+ img.src=file(i,db.photo,run.alt)
+ const timer=setTimeout(fail,12000)
+ img.decode().then(enable,fail).finally(()=>clearTimeout(timer))
+}
+function answer(n,skip=false){
+ if(picked!==null||!skip&&(!ready||n!==-1&&!options.includes(n)))return
+ const i=deck[index],s=stats(i),ok=n===i,now=Date.now(),mode=clue?2:db.photo
+ picked=n;ready=false
+ results.push({i,n,ok,skip,mode,alt:mode===1&&run.alt})
+ if(!skip){
+  if(mode===1)s.alternate=run.alt
+  if(ok){
+   s.wins++
+   if(s.due<=now){
+    s.step=Math.min(s.step+1,6)
+    s.due=now+[0,1,3,7,14,30,60][s.step]*86400000
+   }
+  }else{s.misses++;s.step=0;s.due=now}
+  db.stats[i]=s;save()
+ }
+ if(tab===2||skip)advance()
 }
 function advance(){
- if(++index<deck.length)return question();
- page='score';
- if(tab===0&&group(lesson).every(known)&&!db.done.includes(lesson))db.done.push(lesson);
- if(tab===2)db.tests=[...db.tests.slice(-9),total()];
- save();
+ if(++index<deck.length)return question()
+ page='score'
+ if(!run.retry)run.rows=results.slice()
+ else run.fixed=[...new Set([...run.fixed,...results.filter(r=>r.ok).map(r=>r.i)])]
+ if(tab===0&&remaining().length===0&&!db.done.includes(lesson))db.done.push(lesson)
+ if(tab===2){
+  const found=db.records.findIndex(x=>x.id===run.id)
+  if(found<0)db.records.unshift(run)
+  else db.records[found]=run
+  db.records=db.records.slice(0,30)
+ }
+ save()
 }
-const total=()=>results.filter(r=>r.ok).length+' / '+results.length;
+const remaining=()=>run.rows.filter(r=>!r.ok&&!run.fixed.includes(r.i))
+function breakdown(rows){
+ return [0,1,2].map(m=>{
+  let part=rows.filter(r=>r.mode===m&&!r.skip)
+  return part.length?modeName(m)+' '+count(part):''
+ }).filter(Boolean).join(' · ')
+}
+function compare(r){
+ return '<div class="compare">'+[r.i,r.n].filter(i=>i>=0).map(i=>`<div>${art(i,r.mode===1,i===r.i&&r.alt)}<strong>${nameOf(i)}</strong><p>${birds[i].h[db.lang]}</p></div>`).join('')+'</div>'
+}
 function score(){
- const errors=results.filter(r=>!r.ok);
- return '<div class="panel results"><span class="eyebrow">'+t('Správné odpovědi','Correct answers')+'</span><h1>'+total()+'</h1><div class="flex">'+(errors.length?primary('retry',t('Zopakovat chyby','Review mistakes')):tab===0&&lesson<9?primary('study:'+(lesson+1),t('Další lekce','Next lesson')):primary('nav:'+tab,t('Hotovo','Done')))+btn('nav:0',t('Všechny lekce','All lessons'),'secondary')+'</div>'+
- results.map(({i,n,ok})=>'<div class="review">'+art(i)+'<div><b>'+nameOf(i)+'</b>'+(ok?'':'<div class="miss">'+t('Tvá odpověď','Your answer')+' · '+nameOf(n)+'</div><p>'+birds[i].h[db.lang]+'</p>')+'</div>'+icon(ok?'tick':'x')+'</div>').join('')+'</div>'
+ const errors=remaining(),skip=run.rows.filter(r=>r.skip).length
+ const action=errors.length?primary('retry',t('Zopakovat chyby','Review mistakes')):tab===0&&lesson<lessons.length-1?primary('study:'+(lesson+1),t('Další lekce','Next lesson')):primary('nav:'+tab,t('Hotovo','Done'))
+ return `<section class="panel results"><span class="eyebrow">${t('První pokus','First attempt')} · ${tab===2?scopeName(run.scope):tab===0?title(lesson):t('Procvičování','Practice')}</span>
+ <h1>${count(run.rows)}</h1><p>${breakdown(run.rows)}
+ ${skip?'<br>'+t('Přeskočeno bez penalizace','Skipped without penalty')+' · '+skip:''}
+ ${run.retry?'<br>'+t('Opraveno','Corrected')+' · '+run.fixed.length+' / '+run.rows.filter(r=>!r.ok).length:''}</p>
+ <div class="flex">${action+btn('nav:0',t('Všechny lekce','All lessons'),'secondary')}</div>
+ ${run.rows.map(r=>`<div class="review">${r.mode===2?'':art(r.i,r.mode,r.alt)}<div><b>${nameOf(r.i)}</b>
+ ${r.mode===2?'<p>'+clueText(r.i)+'</p>':''}
+ ${r.ok?'':'<div class="miss">'+(r.skip?t('Přeskočeno','Skipped'):r.n===-1?t('Nevím','Unsure'):t('Tvá odpověď','Your answer')+' · '+nameOf(r.n))+'</div>'}
+ ${run.fixed.includes(r.i)?t('Opraveno','Corrected'):''}</div>${icon(r.ok?'tick':'x')}</div>${r.ok?'':compare(r)}`).join('')}</section>`
+}
+let prior=null
+function navigate(n){
+ tab=n;page=['home','setup','setup','atlas'][n];query='';queryMode='all'
+}
+function dispatch(a,v){
+ const n=Number(v),before=active()
+ switch(a){
+ case 'lang':db.lang=n;save();break
+ case 'mode':db.photo=n;clue=false;save();break
+ case 'nav':navigate(n);break
+ case 'filter':queryMode=v;break
+ case 'study':case 'open':
+  if(!replacePending())return
+  learn(a==='open'?unit(n):n,a==='open'?n:null);break
+ case 'prev':index--;break
+ case 'next':if(++index===deck.length)begin(shuffle(deck));else seen();break
+ case 'profile':atlasY=scrollY;detail=n;page='profile';break
+ case 'atlas':page='atlas';break
+ case 'sources':if(page==='credits')return;prior=[page,scrollY];page='credits';break
+ case 'back':page=prior[0];break
+ case 'num':num=n;break
+ case 'start':case 'explore':
+  if(!replacePending())return
+  begin(a==='explore'?shuffle(ids).slice(0,10):tab===1?practice():shuffle(pool()).slice(0,scope<0?num:pool().length));break
+ case 'pick':answer(n);break
+ case 'reload':break
+ case 'skip':answer(-2,true);break
+ case 'show':opened=true;break
+ case 'describe':clue=!clue;break
+ case 'advance':advance();break
+ case 'resume':resume();break
+ case 'discard':if(!replacePending())return;break
+ case 'history':
+  run=db.records.find(x=>x.id===v);if(!run)return
+  scope=run.scope;page='score';break
+ case 'retry':
+  if(!replacePending())return
+  begin(shuffle(remaining().map(r=>r.i)),true);break
+ }
+ if(active()||before&&page==='score')checkpoint()
+ if(!before&&active()&&!history.state?.round)history.pushState({round:true},'')
+ render(!['mode','lang','num','filter','discard'].includes(a))
+ if(a==='atlas')window.scrollTo(0,atlasY)
+ if(a==='back')window.scrollTo(0,prior[1])
+ if(['mode','lang','num','filter'].includes(a))document.querySelector('[data-a="'+a+':'+v+'"]')?.focus({preventScroll:true})
 }
 document.addEventListener('click',e=>{
- const el=e.target.closest('button[data-a]');if(!el)return;
- const [a,v]=el.dataset.a.split(':'),n=Number(v);
- switch(a){
- case 'lang':db.lang=n;save();break;
- case 'mode':db.photo=n;save();break;
- case 'nav':tab=n;page=['home','setup','setup','atlas'][n];query='';break;
- case 'study':page='study';tab=0;lesson=n;index=0;break;
- case 'prev':index--;break;
- case 'next':if(++index===5)begin(shuffle(group(lesson)));break;
- case 'profile':atlasY=scrollY;detail=n;page='profile';break;
- case 'atlas':page='atlas';break;
- case 'sources':page='credits';break;
- case 'num':num=n;break;
- case 'start':begin(tab===1?practice():shuffle(scope<0?ids:group(scope)).slice(0,scope<0?num:5));break;
- case 'pick':answer(n);break;
- case 'advance':advance();break;
- case 'retry':begin(shuffle(results.filter(r=>!r.ok).map(r=>r.i)));break;
+ const button=e.target.closest('button[data-a]')
+ if(!button||busy||button.disabled)return
+ const [a,v]=button.dataset.a.split(':')
+ if(['pick','skip','advance','next','prev'].includes(a)){
+  if(performance.now()<unlock)return
+  unlock=performance.now()+300
  }
- render(!['mode','lang','num'].includes(a));
- if(page==='atlas')$('input').value=query;
- if(a==='atlas')window.scrollTo(0,atlasY);
- if(a==='pick'&&$('.feedback'))$('.feedback').scrollIntoView({block:'nearest'});
-});
-document.addEventListener('input',e=>{if(e.target.type==='search'){query=e.target.value;$('.catalog').innerHTML=matches()}});
-document.addEventListener('change',e=>{if(e.target.id==='scope'){scope=+e.target.value;render(false)}});
+ busy=true
+ function act(){
+  try{
+   const lang=db.lang,photo=db.photo
+   refresh()
+   if(active()||a==='start'||a==='explore'){db.photo=photo;db.lang=lang}
+   if(button.isConnected)dispatch(a,v)
+  }finally{busy=false}
+ }
+ if(navigator.locks)navigator.locks.request(key,act)
+ else act()
+})
+window.addEventListener('popstate',()=>{
+ if(active()){navigate(tab);render()}
+ else if(history.state?.round&&pending()){resume();render()}
+})
+window.addEventListener('storage',e=>{
+ if(e.key!==key||active()||page==='score'||page==='credits')return
+ refresh();if(page!=='atlas'||!query)render(false)
+})
+document.addEventListener('input',e=>{if(e.target.type==='search'){query=e.target.value;$('.catalog').innerHTML=matches()}})
+document.addEventListener('change',e=>{
+ if(e.target.id==='scope'){scope=+e.target.value;num=Math.min(50,num);render(false);$('#scope').focus()}
+ if(e.target.id==='clue')clue=e.target.checked
+ if(e.target.id==='recall')recall=e.target.checked
+})
 document.addEventListener('keydown',e=>{
- if(e.repeat||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,select,button'))return;
- if(page==='quiz'&&/^[1-4]$/.test(e.key))document.querySelectorAll('.answers button')[+e.key-1]?.click();
- if(e.key==='Enter'&&['study','quiz'].includes(page))$('.primary')?.click();
-});
-render();
+ if(e.repeat||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,select,textarea'))return
+ if(page==='quiz'&&/^[1-4]$/.test(e.key))document.querySelectorAll('.answers button')[+e.key-1]?.click()
+ if(e.key==='Enter'&&active()&&!e.target.closest('button,a'))$('.primary,.reveal')?.click()
+})
+if(pending())resume()
+render()

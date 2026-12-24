@@ -1,19 +1,23 @@
 # Ptáci · Birds of Czechia
 
-A bilingual field guide and identification trainer. Open index.html in a modern browser or serve this directory as a static site. All links to app assets are relative. No build, account or external API is required.
+[Learn to recognise Czech birds](https://kasrad.github.io/ptaci/) in Czech and English. Choose ink-and-watercolour sketches, photographs or field descriptions. The 14 lessons cover 68 birds. No account or build is needed.
 
-## Using the app
+## Study and review
 
-Choose Czech or English and drawings or photos. Each of the ten lessons introduces five species and ends with a quiz. Lesson counters track species recognised at least once. To finish a lesson, complete its quiz after recognising each of its species, including through retries. Practice prioritises mistakes and birds due for review. Correct answers schedule another review in 1, 3, 7, 14, 30 and then 60 days. Mistakes become due immediately. Test yourself defers feedback until the end. Use keys 1–4 to select an answer and Enter to advance.
+The meter counts birds recognised at least once. A lesson earns a tick when you answer every bird correctly during its quiz or subsequent corrections. Older ticks are preserved. “Recalled after a week” counts birds that passed the seven-day interval and remain on track.
 
-Progress lives in localStorage under ptaci:v1 in the browser you use. Opening a local copy and visiting a hosted site create separate histories.
+Practice selects up to ten studied birds, starting with misses and due reviews. You can also explore all species. Correct answers at the scheduled time advance the interval through 1, 3, 7, 14, 30 and 60 days. Early successes leave the due date unchanged. Mistakes and “I don’t know” schedule immediate review. Skipped broken images are excluded from the score and must be revisited to complete a lesson.
 
-## Hosting
+Tests defer feedback. The first photo test for each bird uses a different image from the study card. View the last 30 test results including original answers, prompt types and corrections. Press 1–4 to select an answer and Enter to advance. The back arrow pauses a round. Reload in the same tab to resume it. Starting another session prompts before replacing an unfinished round.
 
-For GitHub Pages, publish the root of the main branch. The entry point is index.html. The app does not require an Actions workflow or custom domain.
+## Winter top 50
 
-## Content
+The original 50-species course spans multiple habitats. The additional winter selection in Atlas and Test uses [ČSO Ptačí hodinka, 9–11 January 2026](https://ptacihodinka.birdlife.cz/vysledky-tabulka/?seasonYear=2026). It measures frequency in this winter survey. It cannot establish countrywide year-round abundance.
 
-The 50 species are a learning selection covering different Czech habitats, not an abundance ranking. The Czech Society for Ornithology's [Ptačí hodinka](https://ptacihodinka.birdlife.cz/vysledky/) provides context for familiar garden birds. Each species has one reference photograph and one AI-assisted illustration. Sex, age, season and regional variation can change the appearance of an individual.
+Sort national results by number of counts recording each species. Exclude unidentified records, pooled marsh/willow tit, unidentified treecreepers and the umbrella crow category. Keep separate hooded and carrion crow reports. The winter field in birds.js is the reported count out of 27,546 final counts. Ties follow table order.
 
-Photo attribution, source links and licences are in birds.js and in the in-app credits. Photograph numbers match the zero-based species IDs. Photographs come from Wikimedia Commons at web resolution and retain their individual licences. The locally hosted DM Sans and Fraunces fonts include their SIL Open Font License texts in assets.
+## Storage and assets
+
+Serve this directory over HTTPS or localhost. GitHub Pages serves the root of main. Browser data stays on this origin. The app reads ptaci:v1 on first use, then writes ptaci:v2 under a Web Lock where supported. The active round is stored per tab in sessionStorage. Closing a tab may discard that round. Clearing browser data removes saved progress.
+
+Wikimedia Commons photos retain their licences. See birds.js and Sources & credits for links, authors and terms. Files numbered by species ID are the study photos, q files the alternative photos, and t files smaller WebP copies of the study photos. Sketch sheets contain AI-assisted illustrations, which simplify some markings. Field identification can require voice or additional views. Local DM Sans and Fraunces include their SIL Open Font License texts.
