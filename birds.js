@@ -20,7 +20,27 @@ const birds = [
    "by": "Bengt Nyman from Vaxholm, Sweden",
    "lic": "CC BY 2.0",
    "href": "https://creativecommons.org/licenses/by/2.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Blue_tit_three-quarter_close-up_4.jpg",
+    "by": "Francis Franklin",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:073_Wild_Eurasian_blue_tit_parent_feeding_at_Pfyn-Finges_Photo_by_Giles_Laurent.jpg",
+    "by": "© Giles Laurent , gileslaurent.com , License CC BY-SA",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:2021-06-11_10h27m24s_dsc_17091_m1.jpg",
+    "by": "Harald Schmidbauer",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
  },
  {
   "id": 1,
@@ -43,7 +63,27 @@ const birds = [
    "by": "Bengt Nyman",
    "lic": "CC BY-SA 4.0",
    "href": "https://creativecommons.org/licenses/by-sa/4.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Great_tit_side-on.jpg",
+    "by": "© Francis C. Franklin / CC-BY-SA-3.0",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Parus_major_poised.jpg",
+    "by": "Francis Franklin",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Parus_major_Luc_Viatour.jpg",
+    "by": "Luc Viatour from Bruxelles, Belgique",
+    "lic": "CC BY-SA 2.0",
+    "href": "https://creativecommons.org/licenses/by-sa/2.0"
+   }
+  ]
  },
  {
   "id": 2,
@@ -66,7 +106,27 @@ const birds = [
    "by": "Bontempi1953",
    "lic": "CC BY-SA 4.0",
    "href": "https://creativecommons.org/licenses/by-sa/4.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Rouge_gorge_familier_-_crop_(WB_correction).jpg",
+    "by": "PierreSelim",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Robin_-_Erithacus_rubecula.jpg",
+    "by": "caroline legg",
+    "lic": "CC BY 2.0",
+    "href": "https://creativecommons.org/licenses/by/2.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Petirrojo_europeo_(Erithacus_rubecula),_Tierpark_Hellabrunn,_M%C3%BAnich,_Alemania,_2012-06-17,_DD_02.jpg",
+    "by": "Diego Delso",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0"
+   }
+  ]
  },
  {
   "id": 3,
@@ -89,7 +149,27 @@ const birds = [
    "by": "Charles J. Sharp",
    "lic": "CC BY-SA 4.0",
    "href": "https://creativecommons.org/licenses/by-sa/4.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Blackbird_2.jpg",
+    "by": "w:User:SonNy cZ",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0/"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Turdus_merula_female_(d1).jpg",
+    "by": "Darkone",
+    "lic": "CC BY-SA 2.5",
+    "href": "https://creativecommons.org/licenses/by-sa/2.5"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:2016.06.12.-Mannheim_Vogelstang--Amsel-Maennchen.jpg",
+    "by": "Andreas Eichler",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
  },
  {
   "id": 4,
@@ -112,7 +192,27 @@ const birds = [
    "by": "Diliff",
    "lic": "CC BY-SA 3.0",
    "href": "https://creativecommons.org/licenses/by-sa/3.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:House_Sparrow_(17318830102).jpg",
+    "by": "USFWS Headquarters",
+    "lic": "Public domain",
+    "href": "https://creativecommons.org/publicdomain/mark/1.0/"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:House_sparrow_(52715150210).jpg",
+    "by": "hedera.baltica from Wrocław, Poland",
+    "lic": "CC BY-SA 2.0",
+    "href": "https://creativecommons.org/licenses/by-sa/2.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:032_Male_House_sparrow_standing_on_flowering_Wisteria_near_Lake_Geneva_Photo_by_Giles_Laurent.jpg",
+    "by": "Giles Laurent",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
  },
  {
   "id": 5,
@@ -135,7 +235,27 @@ const birds = [
    "by": "Andreas Trepte",
    "lic": "CC BY-SA 2.5",
    "href": "https://creativecommons.org/licenses/by-sa/2.5"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Tree-Sparrow.jpg",
+    "by": "Andreas Trepte",
+    "lic": "CC BY-SA 2.0",
+    "href": "https://creativecommons.org/licenses/by-sa/2.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Feldsperling.jpg",
+    "by": "Daniela Käser",
+    "lic": "Public domain",
+    "href": "https://creativecommons.org/publicdomain/mark/1.0/"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Passer_montanus2.jpg",
+    "by": "Adam Kumiszcza",
+    "lic": "CC BY 3.0",
+    "href": "https://creativecommons.org/licenses/by/3.0"
+   }
+  ]
  },
  {
   "id": 6,
@@ -158,7 +278,27 @@ const birds = [
    "by": "Charles J. Sharp",
    "lic": "CC BY-SA 4.0",
    "href": "https://creativecommons.org/licenses/by-sa/4.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Buchfink_(11)_(34980808596).jpg",
+    "by": "Kathy Büscher from Rinteln, Deutschland",
+    "lic": "CC BY 2.0",
+    "href": "https://creativecommons.org/licenses/by/2.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Buchfink_(15)_(34888758211).jpg",
+    "by": "Kathy Büscher from Rinteln, Deutschland",
+    "lic": "CC BY 2.0",
+    "href": "https://creativecommons.org/licenses/by/2.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Fringilla_coelebs_coelebs_Josselin_11.jpg",
+    "by": "Tsaag Valren",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
  },
  {
   "id": 7,
@@ -181,7 +321,27 @@ const birds = [
    "by": "Bengt Nyman from Vaxholm, Sweden",
    "lic": "CC BY 2.0",
    "href": "https://creativecommons.org/licenses/by/2.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:12_bis_13_Zentimeter_K%C3%B6rperl%C3%A4nge_erreicht_der_Stieglitz_(Distelfink)._09.jpg",
+    "by": "Holger Uwe Schmitt",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:European_Goldfinch_on_Spear_Thistle.jpg",
+    "by": "Andreas Trepte",
+    "lic": "CC BY-SA 2.5",
+    "href": "https://creativecommons.org/licenses/by-sa/2.5"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:130630_Stieglitz_1.jpg",
+    "by": "Aconcagua ( talk )",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0"
+   }
+  ]
  },
  {
   "id": 8,
@@ -204,7 +364,27 @@ const birds = [
    "by": "Karelj",
    "lic": "CC BY-SA 3.0",
    "href": "https://creativecommons.org/licenses/by-sa/3.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:European_greenfinch_(Chloris_chloris_voousi)_male.jpg",
+    "by": "Charles J. Sharp",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:European_greenfinch_(Chloris_chloris_voousi)_female.jpg",
+    "by": "Charles J. Sharp",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Chloris_chloris.jpg",
+    "by": "© Francis C. Franklin / CC-BY-SA-3.0",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0"
+   }
+  ]
  },
  {
   "id": 9,
@@ -227,7 +407,27 @@ const birds = [
    "by": "Francis C. Franklin",
    "lic": "CC BY-SA 3.0",
    "href": "https://creativecommons.org/licenses/by-sa/3.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Eurasian_bullfinch_(Pyrrhula_pyrrhula_europaea)_male_Drenthe.jpg",
+    "by": "Charles J. Sharp",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Pyrrhula_pyrrhula_griseiventris_a2.JPG",
+    "by": "Alpsdake",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Bouvreuil_pivoine_(51288891572).jpg",
+    "by": "Sébastien FAILLON",
+    "lic": "CC BY 2.0",
+    "href": "https://creativecommons.org/licenses/by/2.0"
+   }
+  ]
  },
  {
   "id": 10,
@@ -250,7 +450,27 @@ const birds = [
    "by": "Charles J. Sharp",
    "lic": "CC BY-SA 4.0",
    "href": "https://creativecommons.org/licenses/by-sa/4.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:2017.07.05.-14-NaturCampingplatz_am_Springsee-Storkow_(Mark)--Kleiber-Maennchen.jpg",
+    "by": "Andreas Eichler",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Nuthatch_(_In_Explore_19-12-2015_)_-_Flickr_-_Ron_Vipond.jpg",
+    "by": "Ron Vipond",
+    "lic": "CC BY-SA 2.0",
+    "href": "https://creativecommons.org/licenses/by-sa/2.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Sitta_europaea_cisalpina,_Nociveglia,_Italy_1.jpg",
+    "by": "nociveglia from Appennino Emiliano, Italy",
+    "lic": "CC BY 2.0",
+    "href": "https://creativecommons.org/licenses/by/2.0"
+   }
+  ]
  },
  {
   "id": 11,
@@ -273,7 +493,27 @@ const birds = [
    "by": "Charles J. Sharp",
    "lic": "CC BY-SA 4.0",
    "href": "https://creativecommons.org/licenses/by-sa/4.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Dendrocopos_major_hondoensis-male_Gumma-ken_Japan_20251229_YAS1827.jpg",
+    "by": "Yasuo Hamashima",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Dendrocopos_major_hondoensis-male_Gumma-ken_Japan_20240313_YAS5736.jpg",
+    "by": "Yasuo Hamashima",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Dendrocopos_major,_female_and_male.jpg",
+    "by": "Miraceti",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0"
+   }
+  ]
  },
  {
   "id": 12,
@@ -296,7 +536,27 @@ const birds = [
    "by": "hedera.baltica from Wrocław, Poland",
    "lic": "CC BY-SA 2.0",
    "href": "https://creativecommons.org/licenses/by-sa/2.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:RO_B_Carol_Park_green_woodpecker_(square).jpg",
+    "by": "Andrei Stroe",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%97%D0%B5%D0%BB%D1%91%D0%BD%D1%8B%D0%B9_%D0%B4%D1%8F%D1%82%D0%B5%D0%BB_(1).jpg",
+    "by": "www.volganet.ru",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:20190929_groene_specht.jpg",
+    "by": "Gouwenaar",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
  },
  {
   "id": 13,
@@ -319,7 +579,27 @@ const birds = [
    "by": "Dibyendu Ash",
    "lic": "CC BY-SA 3.0",
    "href": "https://creativecommons.org/licenses/by-sa/3.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Garrulus_glandarius_B_Luc_Viatour.jpg",
+    "by": "I, Luc Viatour",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0/"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Cyprus_jay_(Garrulus_glandarius_glaszneri).jpg",
+    "by": "Charles J. Sharp",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Eurasian_Jay_in_Tree.jpg",
+    "by": "Say&#x27;s Pheobe",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
  },
  {
   "id": 14,
@@ -342,7 +622,27 @@ const birds = [
    "by": "Rhododendrites",
    "lic": "CC BY-SA 4.0",
    "href": "https://creativecommons.org/licenses/by-sa/4.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Long-tailed_Tit_Aegithalos_caudatus.jpg",
+    "by": "Andreas Trepte",
+    "lic": "CC BY-SA 2.5",
+    "href": "https://creativecommons.org/licenses/by-sa/2.5"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Parks.Range.Aegithalos.caudatus.caudatus.jpg",
+    "by": "Membeth",
+    "lic": "CC0",
+    "href": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Long-tailed_tit,_Aegithalos_caudatus_IMG_9934.JPG",
+    "by": "Gegik",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0"
+   }
+  ]
  },
  {
   "id": 15,
@@ -365,7 +665,27 @@ const birds = [
    "by": "Stefania.foto6",
    "lic": "CC0",
    "href": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:2017.03.25.-28-Mannheim_Vogelstang--Elster.jpg",
+    "by": "Andreas Eichler",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:2017.03.25.-26-Mannheim_Vogelstang--Elster.jpg",
+    "by": "Andreas Eichler",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Eurasian_magpie_2022_05_03.jpg",
+    "by": "Alexis Lours",
+    "lic": "CC BY 4.0",
+    "href": "https://creativecommons.org/licenses/by/4.0"
+   }
+  ]
  },
  {
   "id": 16,
@@ -388,7 +708,27 @@ const birds = [
    "by": "Bengt Nyman",
    "lic": "CC BY-SA 4.0",
    "href": "https://creativecommons.org/licenses/by-sa/4.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Jackdaw_(7538518858).jpg",
+    "by": "nottsexminer",
+    "lic": "CC BY-SA 2.0",
+    "href": "https://creativecommons.org/licenses/by-sa/2.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Coloeus_monedula_-Munkedal,_Vastra_Gotaland,_Sweden-8.jpg",
+    "by": "Karl Jonsson from Göteborg, Sweden",
+    "lic": "CC BY 2.0",
+    "href": "https://creativecommons.org/licenses/by/2.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Jackdaw_-_up_close_and_personal_(552502080).jpg",
+    "by": "John Haslam from Dornoch, Scotland",
+    "lic": "CC BY 2.0",
+    "href": "https://creativecommons.org/licenses/by/2.0"
+   }
+  ]
  },
  {
   "id": 17,
@@ -411,7 +751,27 @@ const birds = [
    "by": "Charles J. Sharp",
    "lic": "CC BY-SA 4.0",
    "href": "https://creativecommons.org/licenses/by-sa/4.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:2017.07.04.-17-Scharmuetzelsee-Bad_Saarow--Nebelkraehe.jpg",
+    "by": "Andreas Eichler",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Hooded_Crow-Mindaugas_Urbonas-9.jpg",
+    "by": "Mindaugas Urbonas from Lithuanian wikipedia",
+    "lic": "CC BY-SA 2.5",
+    "href": "https://creativecommons.org/licenses/by-sa/2.5"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Nebelkr%C3%A4he_Corvus_cornix.jpg",
+    "by": "Andreas Trepte",
+    "lic": "CC BY-SA 2.5",
+    "href": "https://creativecommons.org/licenses/by-sa/2.5"
+   }
+  ]
  },
  {
   "id": 18,
@@ -434,7 +794,27 @@ const birds = [
    "by": "Krigore",
    "lic": "CC BY-SA 4.0",
    "href": "https://creativecommons.org/licenses/by-sa/4.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Corvus_frugilegus_01.JPG",
+    "by": "H. Zell",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Rook_-_Corvus_frugilegus_(476445950).jpg",
+    "by": "John Haslam from Dornoch, Scotland",
+    "lic": "CC BY 2.0",
+    "href": "https://creativecommons.org/licenses/by/2.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Rook_in_flight.jpg",
+    "by": "foxypar4",
+    "lic": "CC BY 2.0",
+    "href": "https://creativecommons.org/licenses/by/2.0"
+   }
+  ]
  },
  {
   "id": 19,
@@ -456,7 +836,27 @@ const birds = [
    "by": "Charles J. Sharp",
    "lic": "CC BY-SA 4.0",
    "href": "https://creativecommons.org/licenses/by-sa/4.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Common_Starling_(Sturnus_vulgaris)_Leek_Wootton.jpg",
+    "by": "Charles J. Sharp",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Sturnus_vulgaris_2_(Marek_Szczepanek).jpg",
+    "by": "Marek Szczepanek",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0/"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:P1035296e3_cr.jpg",
+    "by": "Sukuban",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
  },
  {
   "id": 20,
@@ -479,7 +879,27 @@ const birds = [
    "by": "Astrochamp",
    "lic": "CC BY-SA 4.0",
    "href": "https://creativecommons.org/licenses/by-sa/4.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Holub_h%C5%99ivn%C3%A1%C4%8D.jpg",
+    "by": "T.P.H",
+    "lic": "CC BY 4.0",
+    "href": "https://creativecommons.org/licenses/by/4.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Columba_palumbus_1_(Marek_Szczepanek).jpg",
+    "by": "Marek Szczepanek",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0/"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Columba_palumbus_azorica.jpg",
+    "by": "Hobbyfotowiki",
+    "lic": "CC0",
+    "href": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+   }
+  ]
  },
  {
   "id": 21,
@@ -502,7 +922,27 @@ const birds = [
    "by": "Shantanu Kuveskar",
    "lic": "CC BY 4.0",
    "href": "https://creativecommons.org/licenses/by/4.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Tourterelle.jpg",
+    "by": "Filo gèn&#x27;",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Collared_Dove.jpg",
+    "by": "Andreas Trepte",
+    "lic": "CC BY-SA 2.5",
+    "href": "https://creativecommons.org/licenses/by-sa/2.5"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Sierpowka_big.jpg",
+    "by": "No machine-readable author provided. Dixi~commonswiki assumed (based on copyright claims).",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0/"
+   }
+  ]
  },
  {
   "id": 22,
@@ -525,7 +965,27 @@ const birds = [
    "by": "Tadeáš Bednarz",
    "lic": "CC BY-SA 4.0",
    "href": "https://creativecommons.org/licenses/by-sa/4.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Blue_Rock_Pigeon_I2_IMG_7877.jpg",
+    "by": "J.M.Garg",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Columba_livia_J1.jpg",
+    "by": "Jamain",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Red_columba_livia.JPG",
+    "by": "Toby Hudson",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0"
+   }
+  ]
  },
  {
   "id": 23,
@@ -548,7 +1008,27 @@ const birds = [
    "by": "El Golli Mohamed",
    "lic": "CC BY-SA 4.0",
    "href": "https://creativecommons.org/licenses/by-sa/4.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:2018.05.19.-26-Bad_Salzungen--Hausrotschwanz-Maennchen.jpg",
+    "by": "Eichler, Andreas",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Phoenicurus_ochruros_Hausrotschwanz_01_ms.jpg",
+    "by": "Manfred Schulenburg",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:2013.06.30.-02-Wesenberg-Hausrotschwanz-Maennchen.jpg",
+    "by": "Andreas Eichler",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0"
+   }
+  ]
  },
  {
   "id": 24,
@@ -570,7 +1050,27 @@ const birds = [
    "by": "Andreas Trepte",
    "lic": "CC BY-SA 2.5",
    "href": "https://creativecommons.org/licenses/by-sa/2.5"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:20180415_015_Winterswijk_Witte_kwikstaart_(40785272624)_(cropped).jpg",
+    "by": "Jac. Janssen from BAARLO LB, NL",
+    "lic": "CC BY 2.0",
+    "href": "https://creativecommons.org/licenses/by/2.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:S%C3%A4des%C3%A4rla_-_(Motacilla_alba)_-_Ystad-2024.jpg",
+    "by": "Foto: Jonn Leffmann/Wikipedia",
+    "lic": "CC BY 4.0",
+    "href": "https://creativecommons.org/licenses/by/4.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:2014-04-21_Motacilla_alba_yarrellii,_Harthope_1.jpg",
+    "by": "MPF",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0"
+   }
+  ]
  },
  {
   "id": 25,
@@ -592,7 +1092,27 @@ const birds = [
    "by": "JJ Cadiz, Cajay",
    "lic": "CC BY 3.0",
    "href": "https://creativecommons.org/licenses/by/3.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:A_Barn_Swallow_resting_in_the_morning_sun_(49422942858).jpg",
+    "by": "Hari K  Patibanda",
+    "lic": "CC BY 2.0",
+    "href": "https://creativecommons.org/licenses/by/2.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Barn_Swallow_(14543889672).jpg",
+    "by": "Andy  Morffew from Itchen Abbas, Hampshire, UK",
+    "lic": "CC BY 2.0",
+    "href": "https://creativecommons.org/licenses/by/2.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:20260817_barn_swallow_rocky_hill_meadows_PD05113-2.jpg",
+    "by": "Paul Danese",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
  },
  {
   "id": 26,
@@ -614,7 +1134,27 @@ const birds = [
    "by": "Peterwchen",
    "lic": "CC BY-SA 4.0",
    "href": "https://creativecommons.org/licenses/by-sa/4.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:House_Martin_by_christoph_moning.jpg",
+    "by": "christoph_moning",
+    "lic": "CC BY 4.0",
+    "href": "https://creativecommons.org/licenses/by/4.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:House_Martin.jpg",
+    "by": "Stefan Berndtsson",
+    "lic": "CC BY 2.0",
+    "href": "https://creativecommons.org/licenses/by/2.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Delichon_urbicum_-Midtjylland,_Denmark-8.jpg",
+    "by": "Ómar Runólfsson",
+    "lic": "CC BY 2.0",
+    "href": "https://creativecommons.org/licenses/by/2.0"
+   }
+  ]
  },
  {
   "id": 27,
@@ -636,7 +1176,27 @@ const birds = [
    "by": "Paweł Kuźniar ( Jojo_1 , Jojo )",
    "lic": "CC BY-SA 3.0",
    "href": "https://creativecommons.org/licenses/by-sa/3.0/"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Common_swift2.jpg",
+    "by": "Andrey Gulivanov",
+    "lic": "CC BY 2.0",
+    "href": "https://creativecommons.org/licenses/by/2.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:ApusApusKlausRoggel01.jpg",
+    "by": "Klaus Roggel, Berlin",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Apus_apus_-Barcelona,_Spain-8_(1).jpg",
+    "by": "pau.artigas",
+    "lic": "CC BY-SA 2.0",
+    "href": "https://creativecommons.org/licenses/by-sa/2.0"
+   }
+  ]
  },
  {
   "id": 28,
@@ -659,7 +1219,27 @@ const birds = [
    "by": "Arend from Oosterhout, Netherlands",
    "lic": "CC BY 2.0",
    "href": "https://creativecommons.org/licenses/by/2.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Buteo_buteo_4_(Marek_Szczepanek).jpg",
+    "by": "Marek Szczepanek",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0/"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Steppe_buzzard_(Buteo_buteo_vulpinus).jpg",
+    "by": "Charles J. Sharp",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Buteo_buteo_1_(Lukasz_Lukasik).jpg",
+    "by": "Lukasz Lukasik",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0/"
+   }
+  ]
  },
  {
   "id": 29,
@@ -682,7 +1262,27 @@ const birds = [
    "by": "Dibyendu Ash",
    "lic": "CC BY-SA 3.0",
    "href": "https://creativecommons.org/licenses/by-sa/3.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:2018.05.16.-39-Nationalpark_Hainich-Kammerforst--Turmfalke_im_Flug.jpg",
+    "by": "Andreas Eichler",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:2018.05.16.-37-Nationalpark_Hainich-Kammerforst--Turmfalke_im_Flug.jpg",
+    "by": "Andreas Eichler",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Kestrel_with_prey.jpg",
+    "by": "Mathijs van Lisdonk Photography",
+    "lic": "CC BY-SA 2.0",
+    "href": "https://creativecommons.org/licenses/by-sa/2.0"
+   }
+  ]
  },
  {
   "id": 30,
@@ -705,7 +1305,27 @@ const birds = [
    "by": "Jacek Halicki",
    "lic": "CC BY-SA 4.0",
    "href": "https://creativecommons.org/licenses/by-sa/4.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_conboschas,_Sisimiut,_Greenland_1.jpg",
+    "by": "earley_bird",
+    "lic": "CC BY 4.0",
+    "href": "https://creativecommons.org/licenses/by/4.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Drake_mallard_flight_(cropped).jpg",
+    "by": "Dennis G. Jarvis",
+    "lic": "CC BY-SA 2.0",
+    "href": "https://creativecommons.org/licenses/by-sa/2.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Nova_Scotia_DSC_1316_(2278772065)_(cropped_2).jpg",
+    "by": "Dennis G. Jarvis",
+    "lic": "CC BY-SA 2.0",
+    "href": "https://creativecommons.org/licenses/by-sa/2.0"
+   }
+  ]
  },
  {
   "id": 31,
@@ -727,7 +1347,27 @@ const birds = [
    "by": "Giles Laurent",
    "lic": "CC BY-SA 4.0",
    "href": "https://creativecommons.org/licenses/by-sa/4.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Cygnus_olor_ML0002.jpg",
+    "by": "MonaLuna",
+    "lic": "CC BY-SA 3.0 de",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Mute_Swan,_4127_Birsfelden,_Switzerland_imported_from_iNaturalist_photo_113908808_(cropped).jpg",
+    "by": "(c) Codrin Bucur, some rights reserved (CC BY)",
+    "lic": "CC BY 4.0",
+    "href": "https://creativecommons.org/licenses/by/4.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Mute_Swan,_%E4%B8%AD%E5%9B%BD%E6%B2%B3%E5%8D%97%E7%9C%81%E9%83%91%E5%B7%9E%E5%B8%82%E9%87%91%E6%B0%B4%E5%8C%BA_imported_from_iNaturalist_photo_348974600.jpg",
+    "by": "(c) Zinogre, some rights reserved (CC BY-SA)",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
  },
  {
   "id": 32,
@@ -749,7 +1389,27 @@ const birds = [
    "by": "Charles J. Sharp",
    "lic": "CC BY-SA 4.0",
    "href": "https://creativecommons.org/licenses/by-sa/4.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Bl%C3%A4sshuhn_Blesse_von_vorne.jpg",
+    "by": "Alexseibold",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%9B%D1%8B%D1%81%D1%83%D1%85%D0%B0_(Fulica_atra),_%D0%9A%D0%B0%D0%BB%D0%B8%D0%BD%D0%B8%D0%BD%D0%B3%D1%80%D0%B0%D0%B4.jpg",
+    "by": "Dion Art",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:2014-05-28_lyska_na_Novoz%C3%A1meck%C3%A9m_rybn%C3%ADku.jpg",
+    "by": "JitkaF123",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
  },
  {
   "id": 33,
@@ -771,7 +1431,27 @@ const birds = [
    "by": "Charles J. Sharp",
    "lic": "CC BY-SA 4.0",
    "href": "https://creativecommons.org/licenses/by-sa/4.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Common-Moorhen.jpg",
+    "by": "Andreas Trepte",
+    "lic": "CC BY-SA 2.5",
+    "href": "https://creativecommons.org/licenses/by-sa/2.5"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Common_moorhen_(Gallinula_chloropus)_with_worm.jpg",
+    "by": "Charles J. Sharp",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Moorhen_1c_(5370646255).jpg",
+    "by": "Tony Hisgett from Birmingham, UK",
+    "lic": "CC BY 2.0",
+    "href": "https://creativecommons.org/licenses/by/2.0"
+   }
+  ]
  },
  {
   "id": 34,
@@ -793,7 +1473,27 @@ const birds = [
    "by": "Bernard DUPONT from FRANCE",
    "lic": "CC BY-SA 2.0",
    "href": "https://creativecommons.org/licenses/by-sa/2.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:2018.06.19.-21-Zielfinger_Seen-Mengen-Ruflingen--Haubentaucher.jpg",
+    "by": "Eichler, Andreas",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:2017.07.06.-04-Grosser_Glubigsee-Wendisch_Rietz--Haubentaucher_im_Prachtkleid.jpg",
+    "by": "Andreas Eichler",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:2016.10.30.-02-Wagbachniederung_Oberhausen-Rheinhausen--Haubentaucher.jpg",
+    "by": "Andreas Eichler",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
  },
  {
   "id": 35,
@@ -816,7 +1516,27 @@ const birds = [
    "by": "Savithri Singh",
    "lic": "CC BY-SA 4.0",
    "href": "https://creativecommons.org/licenses/by-sa/4.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Grey_Heron_(Ardea_cinerea)-_Immature_at_Bharatpur_I_IMG_5716.jpg",
+    "by": "J.M.Garg",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:2018.09.21.-07-Les_Vignes--Graureiher.jpg",
+    "by": "Eichler, Andreas",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Graureiher_Ardea_cinerea.jpg",
+    "by": "Holger Krisp",
+    "lic": "CC BY 3.0",
+    "href": "https://creativecommons.org/licenses/by/3.0"
+   }
+  ]
  },
  {
   "id": 36,
@@ -838,7 +1558,27 @@ const birds = [
    "by": "Andreas Trepte",
    "lic": "CC BY-SA 2.5",
    "href": "https://creativecommons.org/licenses/by-sa/2.5"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Wei%C3%9Fstorch_Walsrode_2014_02.jpg",
+    "by": "Tuxyso / Wikimedia Commons",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Ciconia_ciconia_-_01.jpg",
+    "by": "Carlos Delgado",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Wei%C3%9Fstorch_mit_gewei%C3%9Ften_Beinen.jpg",
+    "by": "DarwinWallace58",
+    "lic": "CC BY 4.0",
+    "href": "https://creativecommons.org/licenses/by/4.0"
+   }
+  ]
  },
  {
   "id": 37,
@@ -860,7 +1600,27 @@ const birds = [
    "by": "Rhododendrites",
    "lic": "CC BY-SA 4.0",
    "href": "https://creativecommons.org/licenses/by-sa/4.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Annecy%27s_Lake_-_20111229_-_Larus_ridibundus_01.JPG",
+    "by": "PierreSelim",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Chroicocephalus_ridibundus_Rad%C3%A8s_sea.jpg",
+    "by": "Smailtn",
+    "lic": "CC0",
+    "href": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:2017_-_Chroicocephalus_ridibundus_3.jpg",
+    "by": "Emőke Dénes",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
  },
  {
   "id": 38,
@@ -882,7 +1642,27 @@ const birds = [
    "by": "Charles J. Sharp",
    "lic": "CC BY-SA 4.0",
    "href": "https://creativecommons.org/licenses/by-sa/4.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Alcedo_atthis_eating_a_tadpole.jpg",
+    "by": "Pierre Dalous",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Common_Kingfisher_Alcedo_atthis.jpg",
+    "by": "Andreas Trepte",
+    "lic": "CC BY-SA 2.5",
+    "href": "https://creativecommons.org/licenses/by-sa/2.5"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Alcedo_atthis_3494.jpg",
+    "by": "I, Ravivaidya",
+    "lic": "CC BY 2.5",
+    "href": "https://creativecommons.org/licenses/by/2.5"
+   }
+  ]
  },
  {
   "id": 39,
@@ -905,7 +1685,27 @@ const birds = [
    "by": "Birds of Gilgit-Baltistan from Aliabad, Hunza, Pakistan",
    "lic": "CC BY-SA 2.0",
    "href": "https://creativecommons.org/licenses/by-sa/2.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Phalacrocorax_carbo_Vic.jpg",
+    "by": "JJ Harrison ( https://www.jjharrison.com.au/ )",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Kormoran_am_Nordseestrand_bei_Nebel,_Amrum.jpg",
+    "by": "© Frank Schulenburg",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:2021-05-05_Phalacrocorax_carbo_carbo,_Killingworth_Lake,_Northumberland_2-1.jpg",
+    "by": "MPF",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
  },
  {
   "id": 40,
@@ -928,7 +1728,27 @@ const birds = [
    "by": "Kathy Büscher from Rinteln, Deutschland",
    "lic": "CC BY 2.0",
    "href": "https://creativecommons.org/licenses/by/2.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:2018.07.21.-04-Kirn--Goldammer-M%C3%A4nnchen.jpg",
+    "by": "Andreas Eichler",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Goldammer_EO5P7899-2.jpg",
+    "by": "Frank Liebig",
+    "lic": "CC BY-SA 3.0 de",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:2017.03.26.-03-Rhein_Lampertheim--Goldammer-Maennchen.jpg",
+    "by": "Andreas Eichler",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
  },
  {
   "id": 41,
@@ -950,7 +1770,27 @@ const birds = [
    "by": "Matthias Bethke",
    "lic": "CC BY-SA 4.0",
    "href": "https://creativecommons.org/licenses/by-sa/4.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Eurasian_Skylark,_Tasmania..jpg",
+    "by": "Timothy Collins",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Alauda_arvensis_2.jpg",
+    "by": "Daniel Pettersson",
+    "lic": "CC BY-SA 2.5 se",
+    "href": "https://creativecommons.org/licenses/by-sa/2.5/se/deed.en"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Feldlerche_Fr%C3%BChling_NSG.jpg",
+    "by": "Frebeck",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0"
+   }
+  ]
  },
  {
   "id": 42,
@@ -973,7 +1813,27 @@ const birds = [
    "by": "Andy  Vernon",
    "lic": "CC BY 2.0",
    "href": "https://creativecommons.org/licenses/by/2.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Ring-necked_pheasant_in_Marine_Park_(41469).jpg",
+    "by": "Rhododendrites",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Male_and_female_pheasant.jpg",
+    "by": "ChrisO",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0/"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:76_-_RING-NECKED_PHEASANT_(1-29-09)_bosque_del_apache_nwr,_nm_(2)_(9321873115).jpg",
+    "by": "ALAN SCHMIERER",
+    "lic": "CC0",
+    "href": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+   }
+  ]
  },
  {
   "id": 43,
@@ -995,7 +1855,27 @@ const birds = [
    "by": "Frank Vassen from Brussels, Belgium",
    "lic": "CC BY 2.0",
    "href": "https://creativecommons.org/licenses/by/2.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:European_stonechat2.jpg",
+    "by": "J. Malik Jmalik",
+    "lic": "Public domain",
+    "href": "https://creativecommons.org/publicdomain/mark/1.0/"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Malestonechatseaham.JPG",
+    "by": "Myosotis Scorpioides",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Saxicola_rubicola_2_tom_(Marek_Szczepanek).jpg",
+    "by": "Marek Szczepanek",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
  },
  {
   "id": 44,
@@ -1017,7 +1897,27 @@ const birds = [
    "by": "Charles J. Sharp",
    "lic": "CC BY-SA 4.0",
    "href": "https://creativecommons.org/licenses/by-sa/4.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Carduelis_cannabina_1_(Martin_Mecnarowski).jpg",
+    "by": "Martin Mecnarowski ( http://www.photomecan.eu/ )",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0/"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Linotte_m%C3%A9lodieuse_Linaria_cannabina_femelle_aDSC_9268_(51325394344).jpg",
+    "by": "Pierre-Marie Epiney",
+    "lic": "CC BY-SA 2.0",
+    "href": "https://creativecommons.org/licenses/by-sa/2.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Carduelis_cannabina_Lvk.jpg",
+    "by": "Arnstein Rønning",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
  },
  {
   "id": 45,
@@ -1039,7 +1939,27 @@ const birds = [
    "by": "Charles J. Sharp",
    "lic": "CC BY-SA 4.0",
    "href": "https://creativecommons.org/licenses/by-sa/4.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Song_thrush_(Turdus_philomelos)_Cenas.jpg",
+    "by": "Charles J. Sharp",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Song_thrush.jpg",
+    "by": "Tony Wills",
+    "lic": "CC BY 2.5",
+    "href": "https://creativecommons.org/licenses/by/2.5"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Drossel_(2)_(34856946342).jpg",
+    "by": "Kathy Büscher from Rinteln, Deutschland",
+    "lic": "CC BY 2.0",
+    "href": "https://creativecommons.org/licenses/by/2.0"
+   }
+  ]
  },
  {
   "id": 46,
@@ -1061,7 +1981,27 @@ const birds = [
    "by": "Juan Emilio from Las Palmas de Gran Canaria, España",
    "lic": "CC BY-SA 2.0",
    "href": "https://creativecommons.org/licenses/by-sa/2.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:2017.04.09.-20-Hirschberg_an_der_Bergstra%C3%9Fe--Moenchsgrasmuecke-Maennchen.jpg",
+    "by": "Andreas Eichler",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Sylvia_atricapilla_male_2.jpg",
+    "by": "photo taken by Jakub Stančo ,",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0/"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:20170911_003_Kessel_Weerdbeemden_Zwartkop_(37019615021).jpg",
+    "by": "Jac. Janssen from Baarlo lb, NL",
+    "lic": "CC BY 2.0",
+    "href": "https://creativecommons.org/licenses/by/2.0"
+   }
+  ]
  },
  {
   "id": 47,
@@ -1083,7 +2023,27 @@ const birds = [
    "by": "Munish Jauhar",
    "lic": "CC BY-SA 3.0",
    "href": "https://creativecommons.org/licenses/by-sa/3.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:2017.07.08.-07-Wendisch_Rietz--Zilpzalp.jpg",
+    "by": "Andreas Eichler",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Chiffchaff_-_Phylloscopus_collybita.jpg",
+    "by": "Andreas Trepte",
+    "lic": "CC BY-SA 2.5",
+    "href": "https://creativecommons.org/licenses/by-sa/2.5"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:2017.05.17.-03-Kirschgartshaeuser_Schlaege-Mannheim--Zilpzalp.jpg",
+    "by": "Andreas Eichler",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
  },
  {
   "id": 48,
@@ -1106,7 +2066,27 @@ const birds = [
    "by": "Original: Slim Alileche ; this edit: MPF",
    "lic": "CC BY-SA 4.0",
    "href": "https://creativecommons.org/licenses/by-sa/4.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:2016.07.19.-20-Westensee_Felde--Zaunkoenig.jpg",
+    "by": "Andreas Eichler",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Ein_neugieriger_Zaunk%C3%B6nig.jpg",
+    "by": "Joefrei",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Eurasian_wren_(Troglodytes_troglodytes).jpg",
+    "by": "Alexis Lours",
+    "lic": "CC BY 4.0",
+    "href": "https://creativecommons.org/licenses/by/4.0"
+   }
+  ]
  },
  {
   "id": 49,
@@ -1129,7 +2109,27 @@ const birds = [
    "by": "Aviceda",
    "lic": "CC BY-SA 3.0",
    "href": "https://creativecommons.org/licenses/by-sa/3.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Coal_tit_(Periparus_ater)_on_line.jpeg",
+    "by": "fsphil",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Chapim-carvoeiro,_Coal_Tit_(50500214628).jpg",
+    "by": "Luiz Lapa from Oeiras, Portugal",
+    "lic": "CC BY 2.0",
+    "href": "https://creativecommons.org/licenses/by/2.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:2017.01.27.-17-Paradiski-La_Plagne-Champagny-en-Vanoise--Tannenmeise.jpg",
+    "by": "Andreas Eichler",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
  },
  {
   "id": 50,
@@ -1152,7 +2152,27 @@ const birds = [
    "by": "Charles J. Sharp",
    "lic": "CC BY-SA 4.0",
    "href": "https://creativecommons.org/licenses/by-sa/4.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Gros-bec_casse-noyaux.jpg",
+    "by": "Bontempi1953",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:16,5_bis_18_cm_ist_die_K%C3%B6rperl%C3%A4nge_des_Kernbei%C3%9Fers._01.jpg",
+    "by": "Holger Uwe Schmitt",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:16,5_bis_18_cm_ist_die_K%C3%B6rperl%C3%A4nge_des_Kernbei%C3%9Fers._04.jpg",
+    "by": "Holger Uwe Schmitt",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
  },
  {
   "id": 51,
@@ -1175,7 +2195,27 @@ const birds = [
    "by": "Bogbumper",
    "lic": "CC BY-SA 3.0",
    "href": "https://creativecommons.org/licenses/by-sa/3.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:2018.03.29.-03-Sandhofer_Wald-Mannheim--Sumpfmeise.jpg",
+    "by": "Andreas Eichler",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:2018.03.29.-01-Sandhofer_Wald-Mannheim--Sumpfmeise.jpg",
+    "by": "Andreas Eichler",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:2018.03.28.-01-Sandhofer_Wald-Mannheim--Sumpfmeise.jpg",
+    "by": "Andreas Eichler",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
  },
  {
   "id": 52,
@@ -1198,7 +2238,27 @@ const birds = [
    "by": "Luc Viatour",
    "lic": "CC BY-SA 3.0",
    "href": "https://creativecommons.org/licenses/by-sa/3.0/"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:2017.03.25.-21-Viernheimer_Heide-Viernheim--Haubenmeise.jpg",
+    "by": "Andreas Eichler",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Crested_Tit_(Lophophanes_cristatus)_(10).JPG",
+    "by": "Ken Billington",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Crested_Tit_(Lophophanes_cristatus)_(9).JPG",
+    "by": "Ken Billington",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0"
+   }
+  ]
  },
  {
   "id": 53,
@@ -1221,7 +2281,27 @@ const birds = [
    "by": "Arnstein Rønning",
    "lic": "CC BY-SA 3.0",
    "href": "https://creativecommons.org/licenses/by-sa/3.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Cotoneaster_frigidus_Turdus_pilaris_5.jpg",
+    "by": "MPF",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:2018-02-24_Hallr%C3%A4stas.jpg",
+    "by": "Ott Rebane",
+    "lic": "Public domain",
+    "href": "https://creativecommons.org/publicdomain/mark/1.0/"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:20190504_Fieldfare_01.jpg",
+    "by": "Kahvilokki",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
  },
  {
   "id": 54,
@@ -1244,7 +2324,27 @@ const birds = [
    "by": "Meneer Zjeroen",
    "lic": "CC BY 2.0",
    "href": "https://creativecommons.org/licenses/by/2.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Accipiter_nisus_-in_flight-8.jpg",
+    "by": "Christian Knoch",
+    "lic": "CC BY-SA 2.0 de",
+    "href": "https://creativecommons.org/licenses/by-sa/2.0/de/deed.en"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Eurasian_Sparrowhawk_by_Steve_Ward.jpg",
+    "by": "Steve Ward",
+    "lic": "CC BY 2.0",
+    "href": "https://creativecommons.org/licenses/by/2.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Accipiter_nisus_-Lake_District_-England_-flying-8.jpg",
+    "by": "Des Irwin",
+    "lic": "CC BY 2.0",
+    "href": "https://creativecommons.org/licenses/by/2.0"
+   }
+  ]
  },
  {
   "id": 55,
@@ -1267,7 +2367,27 @@ const birds = [
    "by": "Rajkimar99",
    "lic": "CC BY-SA 4.0",
    "href": "https://creativecommons.org/licenses/by-sa/4.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:2018.03.14.-02-Mannheim-Vogelstang--Bergfink-Weibchen.jpg",
+    "by": "Andreas Eichler",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Bergfink_(Fringilla_montifringilla)_%E2%99%82_im_Brutrevier,_Ruka,_Kuusamo,_Finland_(53420949849).jpg",
+    "by": "Frank Vassen from Brussels, Belgium",
+    "lic": "CC BY 2.0",
+    "href": "https://creativecommons.org/licenses/by/2.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Bergfink_(Fringilla_montifringilla).jpg",
+    "by": "Jens Freitag www.naturgalerie.com Freitag,Jens",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
  },
  {
   "id": 56,
@@ -1290,7 +2410,27 @@ const birds = [
    "by": "Tatters ❀",
    "lic": "CC BY-SA 2.0",
    "href": "https://creativecommons.org/licenses/by-sa/2.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Middle_Spotted_Woodpecker-Mindaugas_Urbonas-2.jpg",
+    "by": "Mindaugas Urbonas from Lithuanian wikipedia",
+    "lic": "CC BY-SA 2.5",
+    "href": "https://creativecommons.org/licenses/by-sa/2.5"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Dendrocopos_medius_(Marek_Szczepanek).jpg",
+    "by": "Marek Szczepanek",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0/"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Dendrocopos_medius_AM1.jpg",
+    "by": "Artur Mikołajewski",
+    "lic": "CC BY 3.0",
+    "href": "https://creativecommons.org/licenses/by/3.0"
+   }
+  ]
  },
  {
   "id": 57,
@@ -1313,7 +2453,27 @@ const birds = [
    "by": "Charles J. Sharp",
    "lic": "CC BY-SA 4.0",
    "href": "https://creativecommons.org/licenses/by-sa/4.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Carduelis_spinus_male.jpg",
+    "by": "Sławek Staszczuk (photoss [AT] hotmail.co.uk)",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0/"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Carduelis_spinus_1_(Martin_Mecnarowski).jpg",
+    "by": "Martin Mecnarowski ( http://www.photomecan.eu/ )",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0/"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Carduelis_spinus_-_female.jpg",
+    "by": "Baresi franco",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0"
+   }
+  ]
  },
  {
   "id": 58,
@@ -1336,7 +2496,27 @@ const birds = [
    "by": "David Hofmann",
    "lic": "CC BY 2.0",
    "href": "https://creativecommons.org/licenses/by/2.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Common_raven_(Corvus_corax_principalis)_Numa_Creek.jpg",
+    "by": "Charles J. Sharp",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Parking_Lot_Raven_Curious_2019-10-29.jpg",
+    "by": "Eric Kilby",
+    "lic": "CC BY-SA 2.0",
+    "href": "https://creativecommons.org/licenses/by-sa/2.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Corvus_corax_laurencei.jpg",
+    "by": "Pkspks",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
  },
  {
   "id": 59,
@@ -1359,7 +2539,27 @@ const birds = [
    "by": "Martin Mecnarowski ( http://www.photomecan.eu/ )",
    "lic": "CC BY-SA 3.0",
    "href": "https://creativecommons.org/licenses/by-sa/3.0/"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Tree_Creeper_(Certhia_familiaris)_-_geograph.org.uk_-_5269508.jpg",
+    "by": "Tree Creeper (Certhia familiaris) by Mick Lobb",
+    "lic": "CC BY-SA 2.0",
+    "href": "https://creativecommons.org/licenses/by-sa/2.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Certhia_familiaris_01.jpg",
+    "by": "Paweł Kuźniar ( Jojo_1 , Jojo )",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0/"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Certhia_familiaris_2_(Martin_Mecnarowski).jpg",
+    "by": "Martin Mecnarowski ( http://www.photomecan.eu/ )",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0/"
+   }
+  ]
  },
  {
   "id": 60,
@@ -1382,7 +2582,27 @@ const birds = [
    "by": "fishhead",
    "lic": "CC0",
    "href": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Dendrocopos_minor_291108.jpg",
+    "by": "Zaltys",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Dendrocopos_minor_female_perching_on_a_branch.jpg",
+    "by": "T.Voekler",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Dendrocopos_minor_male_perching_on_a_branch.jpg",
+    "by": "T.Voekler",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0"
+   }
+  ]
  },
  {
   "id": 61,
@@ -1405,7 +2625,27 @@ const birds = [
    "by": "Frank Vassen from Brussels, Belgium",
    "lic": "CC BY 2.0",
    "href": "https://creativecommons.org/licenses/by/2.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Regulus_regulus_-Vendee,_France-8.jpg",
+    "by": "Oiseauxvendee",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Regulus_regulus_-Marwell_Wildlife,_Hampshire,_England-8.jpg",
+    "by": "Missy Osborn from New Forest, England",
+    "lic": "CC BY-SA 2.0",
+    "href": "https://creativecommons.org/licenses/by-sa/2.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Regulus_regulus_japonensis.JPG",
+    "by": "Alpsdake",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0"
+   }
+  ]
  },
  {
   "id": 62,
@@ -1428,7 +2668,27 @@ const birds = [
    "by": "Timothy A. Gonsalves",
    "lic": "CC BY-SA 4.0",
    "href": "https://creativecommons.org/licenses/by-sa/4.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Ardea_alba-001.jpg",
+    "by": "Hans Stieglitz",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Ardea_alba_-San_Francisco_Bay,_California,_USA_-walking-8.jpg",
+    "by": "Don DeBold",
+    "lic": "CC BY 2.0",
+    "href": "https://creativecommons.org/licenses/by/2.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Silberreiher_Jagd_Wasser.JPG",
+    "by": "Frebeck",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0"
+   }
+  ]
  },
  {
   "id": 63,
@@ -1451,7 +2711,27 @@ const birds = [
    "by": "Francis C. Franklin",
    "lic": "CC BY-SA 3.0",
    "href": "https://creativecommons.org/licenses/by-sa/3.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Willow_Tit_Lancashire.jpg",
+    "by": "© Francis C. Franklin / CC-BY-SA-3.0",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Czarnog%C5%82%C3%B3wka_(Poecile_montanus),_Czarnorzecko-Strzy%C5%BCowski_Park,_Poland.jpg",
+    "by": "Niepokój Zbigniew",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Parus_montanus_-_lindsey.jpg",
+    "by": "James Lindsey at Ecology of Commanster",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0"
+   }
+  ]
  },
  {
   "id": 64,
@@ -1474,7 +2754,27 @@ const birds = [
    "by": "Jonathanwaller",
    "lic": "CC BY-SA 3.0",
    "href": "https://creativecommons.org/licenses/by-sa/3.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Corvus_corone_1_(Marek_Szczepanek).jpg",
+    "by": "Marek Szczepanek",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Carrion_crow_2022_04_05_05_01.jpg",
+    "by": "Alexis Lours",
+    "lic": "CC BY 4.0",
+    "href": "https://creativecommons.org/licenses/by/4.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:CrowHeadClosed1.jpg",
+    "by": "Francisco M. Marzoa Alonso",
+    "lic": "CC BY-SA 2.5",
+    "href": "https://creativecommons.org/licenses/by-sa/2.5"
+   }
+  ]
  },
  {
   "id": 65,
@@ -1497,7 +2797,27 @@ const birds = [
    "by": "Bene Riobó",
    "lic": "CC BY-SA 4.0",
    "href": "https://creativecommons.org/licenses/by-sa/4.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:2016.08.27.-14-Viernheimer_Heide-Viernheim--Schwarzspecht-Weibchen.jpg",
+    "by": "Andreas Eichler",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Black_woodpecker%EF%BC%88Dryocopus_martius%EF%BC%89%E3%82%AF%E3%83%9E%E3%82%B2%E3%83%A9.jpg",
+    "by": "H yamaguchi",
+    "lic": "CC BY 2.0",
+    "href": "https://creativecommons.org/licenses/by/2.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Dryocopus_martius_Rocherath_1.jpg",
+    "by": "Frank Vassen from Brussels, Belgium",
+    "lic": "CC BY 2.0",
+    "href": "https://creativecommons.org/licenses/by/2.0"
+   }
+  ]
  },
  {
   "id": 66,
@@ -1520,7 +2840,27 @@ const birds = [
    "by": "derivative work: Jimfbleak ( talk ) Short-toed_Treecreeper_(Certhia_brachydactyla).jpg : א (Aleph)",
    "lic": "CC BY-SA 2.5",
    "href": "https://creativecommons.org/licenses/by-sa/2.5"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:2018.03.26.-Mannheim-Vogelstang--Gartenbaumlaeufer.jpg",
+    "by": "Andreas Eichler",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:2016.09.28.-13-Vogelstangsee_Mannheim--Gartenbaumlaeufer.jpg",
+    "by": "Andreas Eichler",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:20150614_033_Kessel_Weerdbeemden_Boomkruuiper_(18179446074).jpg",
+    "by": "Jac. Janssen from Baarlo lb, NL",
+    "lic": "CC BY 2.0",
+    "href": "https://creativecommons.org/licenses/by/2.0"
+   }
+  ]
  },
  {
   "id": 67,
@@ -1543,6 +2883,26 @@ const birds = [
    "by": "Charles J. Sharp",
    "lic": "CC BY-SA 4.0",
    "href": "https://creativecommons.org/licenses/by-sa/4.0"
-  }
+  },
+  "extra": [
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:Dunnock.jpg",
+    "by": "User:Kelson",
+    "lic": "CC BY-SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0/"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:The_dunnock_(Prunella_modularis).jpg",
+    "by": "Hobbyfotowiki",
+    "lic": "CC0",
+    "href": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+   },
+   {
+    "url": "https://commons.wikimedia.org/wiki/File:20_Gramm_wiegt_im_Durchschnitt_eine_Heckenbraunelle._01.jpg",
+    "by": "Holger Uwe Schmitt",
+    "lic": "CC BY-SA 4.0",
+    "href": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
  }
 ];

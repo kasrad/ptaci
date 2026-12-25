@@ -8,7 +8,7 @@ The meter counts birds recognised at least once. A lesson earns a tick when you 
 
 Practice includes every studied species by default, starting with misses and due reviews. A separate quick round selects ten. The studied count includes all species from completed lessons, viewed lesson cards and species with answer records, counted once each. You can also explore all species. Correct answers at the scheduled time advance the interval through 1, 3, 7, 14, 30 and 60 days. Early successes leave the due date unchanged. Mistakes and “I don’t know” schedule immediate review. Skipped broken images are excluded from the score and must be revisited to complete a lesson.
 
-Tests defer feedback. The first photo test for each bird uses a different image from the study card. View the last 30 test results including original answers, prompt types and corrections. Press 1–4 to select an answer and Enter to advance. The back arrow pauses a round. Reload in the same tab to resume it. Starting another session prompts before replacing an unfinished round.
+Tests defer feedback. Each of the 68 birds has five photographs. Lesson cards and lesson quizzes share one. Practice and tests cycle through the other four in a shuffled order per bird, saved locally. Repeated questions and corrections use a different view. View the last 30 test results including original answers, prompt types and corrections. Press 1–4 to select an answer and Enter to advance. The back arrow pauses a round. Reload in the same tab to resume it. Starting another session prompts before replacing an unfinished round.
 
 ## Winter top 50
 
@@ -20,7 +20,7 @@ Sort national results by number of counts recording each species. Exclude uniden
 
 Serve this directory over HTTPS or localhost. GitHub Pages serves the root of main. Browser data stays on this origin. The app reads ptaci:v1 on first use, then writes ptaci:v2 under a Web Lock where supported. The active round is stored per tab in sessionStorage. Closing a tab may discard that round. Clearing browser data removes saved progress.
 
-Wikimedia Commons photos retain their licences. See birds.js and Sources & credits for links, authors and terms. Files numbered by species ID are the study photos, q files the alternative photos, and t files smaller WebP copies of the study photos. Sketch sheets contain AI-assisted illustrations, which simplify some markings. Field identification can require voice or additional views. Local DM Sans and Fraunces include their SIL Open Font License texts.
+Wikimedia Commons photos retain their licences. See birds.js and Sources & credits for links, authors and terms. Files numbered by species ID are the study photos, q, r, s and u files the four practice and test photos, and t files smaller WebP copies of the study photos. Sketch sheets contain AI-assisted illustrations, which simplify some markings. Field identification can require voice or additional views. Local DM Sans and Fraunces include their SIL Open Font License texts.
 
 ## Mixed questions and personal practice
 

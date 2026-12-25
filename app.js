@@ -60,7 +60,7 @@ const primary=(a,v)=>btn(a,v+icon('arrow'),'primary');
 const toggle=()=>'<div class="switch">'+[t('Kresby','Sketches'),t('Fotky','Photos')].map((x,i)=>btn('mode:'+i,icon(i?'camera':'pen')+x,'','aria-pressed="'+(db.photo===i)+'"')).join('')+'</div>';
 
 function file(i,photo,alt=false,thumb=false){
- return 'assets/'+(photo?(thumb?'t'+i+'.webp':(alt?'q':'')+i+'.jpg'):'art'+(i<50?Math.floor(i/9):6+Math.floor((i-50)/9))+'.webp')
+ return 'assets/'+(photo?(thumb?'t'+i+'.webp':(['','q','r','s','u'][Number(alt)]||'')+i+'.jpg'):'art'+(i<50?Math.floor(i/9):6+Math.floor((i-50)/9))+'.webp')
 }
 function art(i,photo=db.photo,alt=false,thumb=false){
  let j=i<50?i:i-50,src=file(i,photo,alt,thumb)
@@ -103,10 +103,10 @@ function atlas(){
  return '<div class="section"><h1>'+t('Atlas ptáků','Bird atlas')+' · 68</h1>'+toggle()+'</div><div class="flex filters">'+['all','seen','winter'].map((m,j)=>btn('filter:'+m,[t('Vše','All'),t('Probrané','Studied'),winterLabel()][j],queryMode===m?'primary':'secondary')).join('')+'</div>'+(queryMode==='winter'?survey():'')+'<label class="search">'+icon('search')+'<input type="search" placeholder="'+t('Český, anglický nebo latinský název','Czech, English or scientific name')+'"></label><div class="catalog">'+matches()+'</div>';
 }
 function credit(i,alt=false){
- let b=alt?birds[i].alt:birds[i];return '<small><a target="_blank" rel="noopener" href="'+b.url+'">'+nameOf(i)+(alt?' II':' I')+'</a> · '+b.by+' · <a target="_blank" rel="noopener" href="'+b.href+'">'+b.lic+'</a></small>';
+ let b=[birds[i],birds[i].alt,...birds[i].extra][Number(alt)];return '<small><a target="_blank" rel="noopener" href="'+b.url+'">'+nameOf(i)+[' I',' II',' III',' IV',' V'][Number(alt)]+'</a> · '+b.by+' · <a target="_blank" rel="noopener" href="'+b.href+'">'+b.lic+'</a></small>';
 }
 function credits(){
- return '<div class="panel">'+btn('back',icon('back')+t('Zpět','Back'))+'<h1>'+t('Zdroje a licence','Sources & credits')+'</h1><p>'+t('Výběr 68 běžných druhů z různých prostředí v Česku. Kresby vznikly s pomocí AI a některé detaily jsou zjednodušené. Fotografie pocházejí z Wikimedia Commons.','A selection of 68 common birds from habitats across Czechia. The AI-assisted sketches simplify some details. Photographs are from Wikimedia Commons.')+'</p><p><a href="https://ptacihodinka.birdlife.cz/vysledky/" target="_blank" rel="noopener">ČSO · Ptačí hodinka</a> · <a href="assets/fraunces.txt">Fraunces</a> · <a href="assets/dmsans.txt">DM Sans</a></p>'+survey()+ids.map(i=>credit(i)+credit(i,true)).join('')+'</div>'
+ return '<div class="panel">'+btn('back',icon('back')+t('Zpět','Back'))+'<h1>'+t('Zdroje a licence','Sources & credits')+'</h1><p>'+t('Výběr 68 běžných druhů z různých prostředí v Česku. Kresby vznikly s pomocí AI a některé detaily jsou zjednodušené. Fotografie z Wikimedia Commons jsou zmenšené. I · lekce, II–V · procvičování a testy.','A selection of 68 common birds from habitats across Czechia. The AI-assisted sketches simplify some details. Photos from Wikimedia Commons are resized. I · lessons, II–V · practice and tests.')+'</p><p><a href="https://ptacihodinka.birdlife.cz/vysledky/" target="_blank" rel="noopener">ČSO · Ptačí hodinka</a> · <a href="assets/fraunces.txt">Fraunces</a> · <a href="assets/dmsans.txt">DM Sans</a></p>'+survey()+ids.map(i=>[0,1,2,3,4].map(v=>credit(i,v)).join('')).join('')+'</div>'
 }
 function heading(back,text){
  return '<div class="section compact">'+btn(back,icon('back')+text,'','aria-label="'+(active()?t('Pozastavit','Pause'):t('Zpět','Back'))+' · '+text+'"')+toggle()+'</div>';
@@ -210,6 +210,7 @@ function setup(){
  <h1>${test?t('Otestuj se','Test yourself'):t('Procvičování','Practice')}</h1>
  <p>${test?t('Určuj druh nebo vyber obrázek podle názvu. Výsledky uvidíš na konci.','Identify birds or match names to images. See results at the end.'):t('Nejdřív chyby a opakování. Některé druhy se mohou objevit znovu.','Misses and due birds first. Some birds may appear twice.')}</p>
  ${toggle()}
+ ${db.photo&&!clue?'<p class="muted">'+t('U každého druhu se střídají čtyři jiné fotky než v lekci.','Each bird has four rotating photos, all different from the lesson photo.')+'</p>':''}
  <div class="choices"><label><input id="clue" type="checkbox" ${clue?'checked':''}>${t('Určovat podle popisu','Identify by written clues')}</label>
  <label><input id="recall" type="checkbox" ${recall?'checked':''}>${t('Nejdřív skrýt možnosti','Hide choices until requested')}</label></div>
  ${test?`<label>${t('Výběr druhů','Birds')}<select id="scope">${[-1,-2,-3,...lessons.keys()].map(k=>`<option value="${k}" ${scope===k?'selected':''}>${scopeName(k)}</option>`).join('')}</select></label>
@@ -246,7 +247,10 @@ function resume(){
  ;({tab,page,lesson,index,deck,options,picked,results,run,scope,clue,recall,opened}=r)
  db.photo=r.photo
  // Recover an unanswered name-only prompt left by the previous version.
- if(page==='quiz'&&recall&&picked===null)run.backwards=false
+ if(page==='quiz'&&picked===null){
+  if(recall)run.backwards=false
+  if(!run.views)assignViews(deck[index])
+ }
 }
 function replacePending(){
  if(!pending())return true
@@ -285,6 +289,18 @@ function begin(a,retry=false,pair=null){
  }
  question()
 }
+// Choose once per question. Redraws, feedback and history retain the same photo.
+// Legacy answers use false for the study image and true for the first alternate.
+function nextView(i){
+ if(tab===0)return 0
+ const recent=db.views?.[i]??(stats(i).alternate?[1]:[])
+ return shuffle([1,2,3,4].filter(v=>!recent.includes(v)))[0]??1
+}
+function assignViews(i){
+ run.alt=nextView(i)
+ run.views=Object.fromEntries(options.map(n=>[n,n===i?run.alt:nextView(n)]))
+}
+const viewFor=(r,n)=>r.views?.[n]??r.alt
 function question(){
  picked=null;opened=!recall
  const i=deck[index],near=similar.filter(g=>g.includes(i)).flat()
@@ -296,7 +312,7 @@ function question(){
  const choices=[related[0],earlier[0],...related,...shuffle(candidates),...shuffle(ids)]
  const others=[...new Set(choices)].filter(n=>n!=null&&n!==i)
  options=shuffle(run.pair||[i,...others.slice(0,3)])
- run.alt=tab===2?!stats(i).alternate:!!stats(i).alternate&&Math.random()<.5
+ assignViews(i)
  run.assisted=false
  run.backwards=!recall&&(run.retry?!!run.retryRows[index].reverse:!!run.reverse[index])
 }
@@ -314,7 +330,7 @@ function quiz(){
  <div class="${reverse?'reversePrompt':'frame'}" id="prompt">${prompt}</div>
  ${visible?`<div class="answers ${reverse?'pictures':''}">${options.map((n,j)=>{
    const marker=answered&&n===i?icon('tick'):answered&&n===picked?icon('x'):j+1
-   const label=reverse?art(n,m,answered?r.alt:run.alt):nameOf(n)
+   const label=reverse?art(n,m,viewFor(answered?r:run,n)):nameOf(n)
    return btn('pick:'+n,'<span>'+marker+'</span>'+label,answered&&n===i?'right':n===picked?'wrong':'','disabled'+(reverse?' aria-label="'+t('Obrázek ','Picture ')+(j+1)+'"':''))
  }).join('')}</div>`:btn('show',t('Ukázat možnosti','Show choices'),'secondary reveal','disabled')}
  ${answered?`<div class="feedback" tabindex="-1" role="status"><b>${r.ok?t('Správně!','Correct!'):t('Správná odpověď','Correct answer')+' · '+nameOf(i)}</b>${primary('advance',index===deck.length-1?t('Výsledek','Results'):t('Dál','Next'))}</div>
@@ -339,18 +355,26 @@ function loadPrompt(){
  }
  if(clue)return enable()
  const timer=setTimeout(fail,12000)
- Promise.all(targets.map(n=>{const img=new Image();img.src=file(n,db.photo,run.alt);return img.decode()})).then(enable,fail).finally(()=>clearTimeout(timer))
+ Promise.all(targets.map(n=>{const img=new Image();img.src=file(n,db.photo,viewFor(run,n));return img.decode()})).then(enable,fail).finally(()=>clearTimeout(timer))
 }
 function answer(n,skip=false){
  if(picked!==null||!skip&&(!ready||n!==-1&&!options.includes(n)))return
  const i=deck[index],s=stats(i),ok=n===i,now=Date.now(),mode=clue?2:db.photo
  picked=n;ready=false
  const row={i,n,ok,skip,mode,alt:mode===1&&run.alt,reverse:mode!==2&&!!run.backwards,assisted:!!run.assisted}
+ if(mode===1){
+  row.views=run.views
+  if(!skip&&tab!==0){
+   db.views??={}
+   const recent=db.views[i]??(s.alternate?[1]:[])
+   db.views[i]=[...recent,run.alt].slice(-3)
+   save()
+  }
+ }
  row.slot=run.retry?rowKey(run.retryRows[index]):index
  results.push(row)
  if(!run.retry)recordObservation(row)
  if(!skip&&mode!==2&&!row.assisted){
-  if(mode===1)s.alternate=run.alt
   if(ok){
    s.wins++
    if(s.due<=now){
@@ -397,7 +421,7 @@ function breakdown(rows){
  }).concat(rows.some(r=>r.assisted&&!r.skip)?[t('S nápovědou','Assisted')+' '+count(rows.filter(r=>r.assisted))]:[]).filter(Boolean).join(' · ')
 }
 function compare(r){
- return '<div class="compare">'+[r.i,r.n].filter(i=>i>=0).map(i=>`<div>${art(i,r.mode===1,(r.reverse||i===r.i)&&r.alt)}<strong>${nameOf(i)}</strong><p>${birds[i].h[db.lang]}</p></div>`).join('')+'</div>'
+ return '<div class="compare">'+[r.i,r.n].filter(i=>i>=0).map(i=>`<div>${art(i,r.mode===1,r.views?viewFor(r,i):(r.reverse||i===r.i)&&r.alt)}<strong>${nameOf(i)}</strong><p>${birds[i].h[db.lang]}</p></div>`).join('')+'</div>'
 }
 function score(){
  const errors=remaining(),skip=run.rows.filter(r=>r.skip).length
