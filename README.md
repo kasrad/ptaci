@@ -6,7 +6,7 @@
 
 The meter counts birds recognised at least once. A lesson earns a tick when you answer every bird correctly during its quiz or subsequent corrections. Older ticks are preserved. “Recalled after a week” counts birds that passed the seven-day interval and remain on track.
 
-Practice selects up to ten studied birds, starting with misses and due reviews. You can also explore all species. Correct answers at the scheduled time advance the interval through 1, 3, 7, 14, 30 and 60 days. Early successes leave the due date unchanged. Mistakes and “I don’t know” schedule immediate review. Skipped broken images are excluded from the score and must be revisited to complete a lesson.
+Practice includes every studied species by default, starting with misses and due reviews. A separate quick round selects ten. The studied count includes all species from completed lessons, viewed lesson cards and species with answer records, counted once each. You can also explore all species. Correct answers at the scheduled time advance the interval through 1, 3, 7, 14, 30 and 60 days. Early successes leave the due date unchanged. Mistakes and “I don’t know” schedule immediate review. Skipped broken images are excluded from the score and must be revisited to complete a lesson.
 
 Tests defer feedback. The first photo test for each bird uses a different image from the study card. View the last 30 test results including original answers, prompt types and corrections. Press 1–4 to select an answer and Enter to advance. The back arrow pauses a round. Reload in the same tab to resume it. Starting another session prompts before replacing an unfinished round.
 
@@ -24,6 +24,6 @@ Wikimedia Commons photos retain their licences. See birds.js and Sources & credi
 
 ## Mixed questions and personal practice
 
-Visual lessons and practice rounds of at least four birds revisit one species in the opposite direction. Select the name for a picture or find the picture matching a name. Alternatives include birds studied earlier. Tests preserve the chosen number of unique target species. Written clues keep the name-choice format.
+Visual lessons and standard mixed practice rounds of at least four birds revisit one species in the opposite direction. With hidden choices, the prompt is always a bird image or a written clue and the answer names stay hidden until requested. Hidden-choice practice asks once per selected species. Select the name for a picture or find the picture matching a name. Alternatives include birds studied earlier. Tests preserve the chosen number of unique target species. Written clues keep the name-choice format.
 
 First attempt and After corrections track individual questions, even when a bird occurs twice. Test history retains both scores. In Practice, the personal section ranks up to five birds by miss rate, shows the five most frequent pairs confused in either direction and compares sketch and photo accuracy for birds tried in both. Tap a pair to practise it. The comparison uses the latest 12 unassisted visual responses per species, excluding correction rounds. Available first attempts from earlier test history seed the list. Older aggregate-only data is marked with an asterisk until new observations are available.
